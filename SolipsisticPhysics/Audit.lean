@@ -72,3 +72,9 @@ import SolipsisticPhysics
 #print axioms SolipsisticPhysics.unnormalized_projection_loses_norm
 #print axioms SolipsisticPhysics.comoving_displacement_from_null_speed
 #print axioms SolipsisticPhysics.flat_friedmann_split_density
+#print axioms SolipsisticPhysics.ingoing_interior_radius_antitone
+#print axioms SolipsisticPhysics.inflation_curvature_dilution
+#print axioms SolipsisticPhysics.radial_shift_cross_term
+#print axioms SolipsisticPhysics.power_law_big_bang_limits
+#print axioms SolipsisticPhysics.review_uniform_minimizer
+#print axioms SolipsisticPhysics.evaporation_time_from_mass_loss

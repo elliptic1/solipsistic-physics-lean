@@ -5,7 +5,7 @@
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Physics/tree/bcfc7e55b6dea5b69d9a139a5f1fcdba0791d06b). Changes since the local source used for the initial pass affect the opening prose, illustrations, and typesetting.
 
-56 proved, 16 stated, 30 stuck, 0 todo, 26 informal-not-formalizable. The proved total includes results with explicitly named hypotheses.
+62 proved, 16 stated, 30 stuck, 0 todo, 26 informal-not-formalizable. The proved total includes results with explicitly named hypotheses.
 
 ## Inventory
 
@@ -47,6 +47,7 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | C23a | 4.1–4.2 | A nonzero source coefficient and field value force zero field slope where the derivative of the metric-proportional scalar source vanishes. | proved assuming local separate conservation in a fixed Cartesian frame | `SolipsisticPhysics/Continuation.lean` · `metric_source_zero_slope` |
 | C24 | 4.2–4.4 | Soliton localization, collapse enhancement, exclusion of multiple peaks and identification with integrated information. | informal-not-formalizable | — |
 | C25 | 5.1 | A black-hole horizon bounds causal escape and the exterior time delay diverges while infall takes finite proper time. | stuck (Needs global causal structure and a radial geodesic derivation.) | — |
+| C25a | 5.1 | An interior radial causal trajectory has nonincreasing areal radius over its parameter interval. | proved assuming the ingoing metric, future orientation and an interior differentiable trajectory | `SolipsisticPhysics/Continuation.lean` · `ingoing_interior_radius_antitone` |
 | C26 | 5.2–5.4 | Hawking evaporation raises a conflict with quantum information preservation, and complementarity offers two accounts. | stuck (Needs an evaporation model and a specification of information preservation.) | — |
 | C27 | 5.5–5.6 | Horizon separates actual from potential experience, depending on which trajectory is followed. | informal-not-formalizable | — |
 | C28 | 5.7 | Horizon entropy scales with area and boundary data may encode bulk information. | stuck (See A16–A20 for the area law and algebraic bounds. Bulk reconstruction needs a specified theory.) | — |
@@ -54,6 +55,7 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | C30 | 6.1–6.2 | Sleep weakens coupling, dreams vary apparent laws, and imagination explores unrealized alternatives. | informal-not-formalizable | — |
 | C31 | 6.3–6.6 | Present records constrain history, false memories and personal continuity. Dinosaur and universe ages are illustrative inputs. | informal-not-formalizable | — |
 | C32 | 7.1 | Inflation addresses flatness and horizon puzzles. Fine-tuned constants permit structure and observers. | stuck (No inflationary potential, perturbation model or quantitative error criterion in the published section.) | — |
+| C32a | 7.1 | In an exponential expansion phase, the curvature term of the Friedmann equation is suppressed by exp(−2N) after N e-folds. | proved assuming exponential scale-factor growth | `SolipsisticPhysics/Continuation.lean` · `inflation_curvature_dilution` |
 | C33 | 7.2–7.3 | Particle horizon limits past visibility. Accelerated expansion can produce a distinct future event horizon. | stuck (Needs a scale factor over the relevant history and convergence of the conformal-time integrals.) | — |
 | C33a | 7.3 | For the concrete accelerated model a(t)=t² and light speed one, the future comoving horizon at time one is one. | proved | `SolipsisticPhysics/Results.lean` · `power_law_future_horizon` |
 | C34 | 7.4 | Low initial entropy and memory accumulation align thermodynamic and experiential time. | informal-not-formalizable | — |
@@ -91,6 +93,7 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | A20 | Appendix 3.2 | Compactness suffices to derive the area inequality from the energy-radius bound. Without it the implication can fail. | proved | `SolipsisticPhysics/Results.lean` · `area_bound_of_compactness`, `energy_bound_does_not_imply_area_bound` |
 | A21 | Appendix 3.3 | Experiential capacity and consciousness are interpreted as horizon information. | informal-not-formalizable | — |
 | A22 | Appendix 4.1 | General diagonal areal-radius ansatz in a suitable chart. | stuck (Spherical symmetry alone allows a time-radius cross term. Diagonal areal coordinates require a coordinate choice and can fail on null-radius loci.) | — |
+| A22a | Appendix 4.1 | A time-dependent radial shift in Minkowski spacetime introduces a time-radius cross term without changing the angular symmetry. | proved | `SolipsisticPhysics/Continuation.lean` · `radial_shift_cross_term` |
 | A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | proved | `SolipsisticPhysics/Results.lean` · `origin_limits_do_not_imply_smoothness` |
 | A24 | Appendix 4.3 | Modified de Sitter rational factor and its reciprocal approach one at the origin. | proved | `SolipsisticPhysics/Results.lean` · `modifiedFactor`, `modified_origin_limits` |
 | A25 | Appendix 4.3 | The modified lapse has a unique positive zero exactly in the positive-root regime H² greater than 1/r₀² for nonzero r₀. Otherwise it has no zero. | proved | `SolipsisticPhysics/Results.lean` · `modified_horizon_iff`, `modified_no_horizon`, `modified_positive_horizon` |
@@ -123,12 +126,15 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | D02 | Physics draft, field coupling | Rank-one source with four-velocity and f(Ψ), taking f(Ψ)=λΨ² as suggested by the review. | stated | `SolipsisticPhysics/Axioms.lean` · `RankOneSourceEquation` |
 | D03 | Physics draft, internal experience | Sleep weakens coupling and memories constrain current reconstructions of past states. | informal-not-formalizable | — |
 | D04 | Cosmology draft, inflation and initial conditions | Inflation, 10⁻⁶² flatness and 10¹²⁰ vacuum mismatch, near-zero primordial entropy, vanishing scale factor and divergent density. | stuck (Reported estimates need reference epochs and conventions. Limits need a specific cosmology.) | — |
+| D04a | Cosmology draft, initial conditions | The scale factor tends to zero and density diverges in the explicit flat a(t)=t² model. | proved assuming the power-law model and its Friedmann density | `SolipsisticPhysics/Continuation.lean` · `power_law_big_bang_limits` |
 | D05 | Cosmology draft, horizons | Radial comoving displacement is the integral of the inverse scale factor in units with light speed one. | proved assuming the radial null speed law and interval integrability | `SolipsisticPhysics/Continuation.lean` · `comoving_displacement_from_null_speed` |
 | D06 | Cosmology draft and cheat sheet, black holes | Schwarzschild geometry, entropy and bounds repeat C09–C11 and A16–A20. | informal-not-formalizable | — |
 | D07 | Review, proposed scalar model | Potential m²(Ψ−1)² is minimized at Ψ=1 for nonzero mass. | proved | `SolipsisticPhysics/Results.lean` · `scalar_potential_min` |
 | D08 | Review, action and localization | Proposed kinetic term, gravitational action and coupling to U squared are suggested to localize the field. | stuck (No boundary conditions or dynamics for U. A pointwise minimum at one does not produce spatial localization.) | — |
+| D08a | Review, action and localization | The proposed pointwise potential permits a uniform field with zero potential everywhere. | proved | `SolipsisticPhysics/Continuation.lean` · `review_uniform_minimizer` |
 | D09 | Cosmology draft, 8.2 | CMB temperature isotropy stated at one part in 10⁵. | informal-not-formalizable | — |
 | D10 | Cosmology draft, 9.4 | Solar-mass black hole evaporation lifetime stated as about 10⁶⁷ years. | stuck (Requires a mass-loss law and assumptions about which channels contribute.) | — |
+| D10a | Cosmology draft, 9.4 | The complete evaporation time equals the initial mass cubed divided by three times the loss coefficient. | proved assuming inverse-square mass loss with constant coefficient and a continuous trajectory to zero mass | `SolipsisticPhysics/Continuation.lean` · `evaporation_time_from_mass_loss` |
 | D11 | Cosmology draft, 10.1 | Penrose initial-state fraction estimated at one in 10^(10^123). | stuck (Needs phase-space measure and entropy normalization.) | — |
 | D12 | Physics draft, 4.2 | Four-dimensional spacetime embedded in a larger bulk, with candidate fifth coordinate or an eleven-dimensional model. | informal-not-formalizable | — |
 | D13 | Cosmology draft, 8.1 | Flat Friedmann equation uses H = ȧ/a and the physical plus observer-field densities. The vacuum term retains c² in ordinary units. | stuck (See A40 and A44 in natural units. No evolution law or homogeneous model for the added density is specified.) | — |
@@ -150,7 +156,7 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 
 ## Summary
 
-Of 128 entries, 56 proved, 16 stated, 30 stuck, 0 todo, 26 informal-not-formalizable. The audit includes all 70 theorems.
+Of 134 entries, 62 proved, 16 stated, 30 stuck, 0 todo, 26 informal-not-formalizable. The audit includes all 76 theorems.
 
 The first open mathematical item is **C04**, the claim that no single observer can acquire both black-hole records. Its statement needs a spacetime covering the relevant trajectories, a radiation or record model, and a definition of what one observer can compare. The earliest geometry gaps are a smooth Lorentzian model at the designated worldline and a global causal proof of the Schwarzschild and de Sitter event horizons. Coordinate coefficient, curvature-profile and radial integral results are recorded separately from these gaps.
 
@@ -159,7 +165,7 @@ The first open mathematical item is **C04**, the claim that no single observer c
 - **Quantum mechanics.** The multiplier is idempotent exactly at weights zero and one. The printed normalization works for nonzero projection branches and fails for a soft weight of one half. The finite two-level no-cloning obstruction uses the off-diagonal output amplitude.
 - **Source equations.** The appendix and draft couplings are separate assumptions. In mostly-plus signature the appendix source contributes `−αΨ²` to a unit timelike contraction. The coupling estimate evaluates near `1.67 × 10⁻⁴`. A flat `a(t) = t²` example satisfies both assumed Friedmann equations and has a finite future light horizon.
 
-The continuation proves the finite radial reach criterion in the exponential de Sitter chart and gives a conditional Schwarzschild radial speed law. The one-observer postulate alone allows both records to be present in an abstract model. A physical complementarity theorem needs a causal restriction on acquiring them.
+The continuation proves the finite radial reach criterion in the exponential de Sitter chart and gives a conditional Schwarzschild radial speed law. The one-observer postulate alone allows both records to be present in an abstract model. A physical complementarity theorem needs a causal restriction on acquiring them. With the inverse-square evaporation law supplied as a hypothesis, the mass-loss equation gives a cubic lifetime. The physical coefficient and solar-mass estimate remain open.
 
 ### Build and audit
 
@@ -172,4 +178,4 @@ The manifest pins Lean and Mathlib to v4.33.1. This checkout uses a private copy
 rg -n '\b(sorry|admit|sorryAx)\b' --glob '*.lean' SolipsisticPhysics.lean SolipsisticPhysics
 ```
 
-The source scan should produce no matches. The audit of all 70 theorems reports only `propext`, `Classical.choice` and `Quot.sound`.
+The source scan should produce no matches. The audit of all 76 theorems reports only `propext`, `Classical.choice` and `Quot.sound`.

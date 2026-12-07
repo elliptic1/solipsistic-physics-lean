@@ -156,4 +156,81 @@ theorem flat_friedmann_split_density (G physical awareness c Λ : ℝ) :
   rw [flat_friedmann]
   ring
 
+/-- Under radial causality and the indicated time orientation, an interior
+trajectory has nonincreasing areal radius throughout the interval. -/
+theorem ingoing_interior_radius_antitone (F radius advanced : ℝ → ℝ) (a b : ℝ)
+    (continuousRadius : ContinuousOn radius (Set.Icc a b))
+    (differentiableRadius : DifferentiableOn ℝ radius (Set.Ioo a b))
+    (interior : ∀ t ∈ Set.Ioo a b, F t < 0)
+    (future : ∀ t ∈ Set.Ioo a b, 0 < deriv advanced t)
+    (causal : ∀ t ∈ Set.Ioo a b,
+      -F t * deriv advanced t ^ 2 + 2 * deriv advanced t * deriv radius t ≤ 0) :
+    AntitoneOn radius (Set.Icc a b) := by
+  apply antitoneOn_of_deriv_nonpos (convex_Icc _ _) continuousRadius
+  · simpa only [interior_Icc] using differentiableRadius
+  rw [interior_Icc]
+  intro t ht
+  exact (ingoing_interior_radial_velocity _ _ _ (interior t ht) (future t ht) (causal t ht)).le
+
+/-- During an exponential phase with constant H, the inverse-scale-factor
+squared contribution to the Friedmann equation decays by exp(-2N). -/
+theorem inflation_curvature_dilution (k scale folds : ℝ) :
+    k / (scale * Real.exp folds) ^ 2 =
+      (k / scale ^ 2) * Real.exp (-2 * folds) := by
+  rw [show -2 * folds = -(2 * folds) by ring, Real.exp_neg, mul_pow, ← Real.exp_nat_mul]
+  simp [div_eq_mul_inv, mul_inv_rev, mul_assoc, mul_comm]
+
+/-- Spherical symmetry permits a nonzero time-radius cross coefficient.
+This is the Minkowski radial block after a time-dependent radial shift. -/
+theorem radial_shift_cross_term (v dt dr : ℝ) :
+    -dt ^ 2 + (dr + v * dt) ^ 2 =
+      (v ^ 2 - 1) * dt ^ 2 + 2 * v * dt * dr + dr ^ 2 := by ring
+
+/-- In the explicit flat power-law solution, the scale factor vanishes
+and its Friedmann density diverges toward the past endpoint. -/
+theorem power_law_big_bang_limits (G : ℝ) (hG : 0 < G) :
+    Filter.Tendsto (fun t : ℝ => t ^ 2) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+      Filter.Tendsto (fun t : ℝ => 3 / (2 * Real.pi * G * t ^ 2))
+        (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop := by
+  constructor
+  · have h : ContinuousAt (fun t : ℝ => t ^ 2) 0 := (continuous_id.fun_pow 2).continuousAt
+    simpa using (h.continuousWithinAt (s := Set.Ioi 0)).tendsto
+  · have h := (Filter.tendsto_pow_atTop (α := ℝ) (n := 2) (by decide)).comp
+      tendsto_inv_nhdsGT_zero
+    have hpos : 0 < 3 / (2 * Real.pi * G) := by positivity
+    simpa only [Function.comp_apply, inv_pow, div_eq_mul_inv, mul_inv_rev, mul_assoc,
+      mul_left_comm, mul_comm] using h.const_mul_atTop hpos
+
+/-- The proposed local potential admits a spatially uniform zero-energy
+configuration. The pointwise potential alone therefore permits a field
+with no distinguished spatial peak. -/
+theorem review_uniform_minimizer {Position : Type} (m : ℝ) :
+    ∃ field : Position → ℝ, (∀ x, m ^ 2 * (field x - 1) ^ 2 = 0) ∧
+      ∀ x y, field x = field y := by
+  exact ⟨fun _ => 1, fun _ => by simp, fun _ _ => rfl⟩
+
+/-- Under the inverse-square mass-loss law with constant positive rate
+parameter, complete evaporation occurs after initial mass cubed divided
+by three times that parameter. The mass law is a physical input. -/
+theorem evaporation_time_from_mass_loss (mass : ℝ → ℝ) (rate finish : ℝ)
+    (hrate : 0 < rate) (hfinish : 0 ≤ finish)
+    (hcontinuous : ContinuousOn mass (Set.Icc 0 finish))
+    (massPositive : ∀ t ∈ Set.Ioo 0 finish, 0 < mass t)
+    (law : ∀ t ∈ Set.Ioo 0 finish, HasDerivAt mass (-rate / mass t ^ 2) t)
+    (evaporated : mass finish = 0) :
+    finish = mass 0 ^ 3 / (3 * rate) := by
+  have hintegral : (∫ _ : ℝ in 0..finish, -3 * rate) = mass finish ^ 3 - mass 0 ^ 3 := by
+    apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f := fun t => mass t ^ 3) hfinish (hcontinuous.fun_pow 3)
+    · intro t ht
+      have hnon := (massPositive t ht).ne'
+      have hderiv := (law t ht).fun_pow 3
+      have hvalue : (3 : ℝ) * mass t ^ 2 * (-rate / mass t ^ 2) = -3 * rate := by
+        field_simp
+      simpa [hvalue] using hderiv
+    · exact intervalIntegrable_const
+  rw [intervalIntegral.integral_const, evaporated] at hintegral
+  simp only [sub_zero, zero_pow (by decide : (3 : ℕ) ≠ 0), zero_sub, smul_eq_mul] at hintegral
+  apply (eq_div_iff (by positivity : (3 * rate : ℝ) ≠ 0)).2
+  linarith
+
 end SolipsisticPhysics
