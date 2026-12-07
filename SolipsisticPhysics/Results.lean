@@ -310,4 +310,21 @@ theorem planck_length_bounds :
   · apply (Real.sqrt_lt (by norm_num) (by norm_num)).2
     norm_num
 
+-- A14 sphereArea,horizonEntropy,deSitter_entropy_order
+def sphereArea (r : ℝ) : ℝ := 4 * Real.pi * r ^ 2
+
+def horizonEntropy (kB area ell : ℝ) : ℝ := kB * area / (4 * ell ^ 2)
+
+theorem deSitter_entropy_order :
+    let S := horizonEntropy 1 (sphereArea (1.3 * 10^26)) (1.6 / 10^35)
+    10^122 < S ∧ S < 10^123 := by
+  have hp := Real.pi_gt_d2
+  have hq := Real.pi_lt_d2
+  dsimp [horizonEntropy, sphereArea]
+  constructor
+  · apply (lt_div_iff₀ (by positivity)).2
+    linarith
+  · apply (div_lt_iff₀ (by positivity)).2
+    linarith
+
 end SolipsisticPhysics

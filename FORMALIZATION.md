@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-22 proved, 14 stated, 32 stuck, 24 todo, 26 informal-not-formalizable.
+23 proved, 14 stated, 32 stuck, 23 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -72,7 +72,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A11 | Appendix 2.2 | The Hubble radius need not equal the particle horizon. For a(t)=t^(2/3) at time one, the particle radius is three and H is two thirds. | proved | `SolipsisticPhysics/Results.lean` · `power_law_particle_horizon` |
 | A12 | Appendix 2.3 | De Sitter temperature equals ℏH/(2πkB), with stated value about 2.8×10⁻³⁰ K and below 2.7 K. | proved | `SolipsisticPhysics/Results.lean` · `deSitterTemperature`, `deSitter_temperature_bounds` |
 | A13 | Appendix 2.3 | Planck length equals square root of Gℏ/c³ and is approximately 1.6×10⁻³⁵ m. | proved | `SolipsisticPhysics/Results.lean` · `planckLength`, `planck_length_bounds` |
-| A14 | Appendix 2.3 | De Sitter entropy uses horizon area and is of order 10¹²² kB. | todo | — |
+| A14 | Appendix 2.3 | De Sitter entropy uses horizon area and is of order 10¹²² kB. | proved | `SolipsisticPhysics/Results.lean` · `sphereArea`, `horizonEntropy`, `deSitter_entropy_order` |
 | A15 | Appendix 2.4 | The horizon is proposed to delimit definite reality and only one patch is real. | informal-not-formalizable | — |
 | A16 | Appendix 3.1 | The two Bekenstein–Hawking entropy expressions agree using the Planck length. | todo | — |
 | A17 | Appendix 3.1 | At rounded radius 3000 m, area is about 1.13×10⁸ m² and entropy about 1.5×10⁵⁴ J/K. | todo | — |
