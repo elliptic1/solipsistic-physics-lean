@@ -227,4 +227,21 @@ theorem radial_fall_parameter_equation (r0 rs c θ : ℝ)
     mul_pow (2 * r0), hsqrt]
   field_simp
 
+-- A06 radial_fall_three_radii_estimate
+theorem radial_fall_three_radii_estimate :
+    let coefficient := Real.pi * 3 * Real.sqrt 3 / 2
+    let seconds := coefficient * 3000 / (3 * 10^8)
+    8 < coefficient ∧ coefficient < 8.3 ∧ 80 / 10^6 < seconds ∧ seconds < 83 / 10^6 := by
+  have hs₁ : 1.73 < Real.sqrt 3 := (Real.lt_sqrt (by norm_num)).2 (by norm_num)
+  have hs₂ : Real.sqrt 3 < 1.74 := (Real.sqrt_lt (by norm_num) (by norm_num)).2 (by norm_num)
+  have h₁ : 3.14 * 1.73 < Real.pi * Real.sqrt 3 := calc
+    3.14 * 1.73 < Real.pi * 1.73 := mul_lt_mul_of_pos_right Real.pi_gt_d2 (by norm_num)
+    _ < Real.pi * Real.sqrt 3 := mul_lt_mul_of_pos_left hs₁ Real.pi_pos
+  have h₂ : Real.pi * Real.sqrt 3 < 3.15 * 1.74 := calc
+    Real.pi * Real.sqrt 3 < 3.15 * Real.sqrt 3 :=
+      mul_lt_mul_of_pos_right Real.pi_lt_d2 (by positivity)
+    _ < 3.15 * 1.74 := mul_lt_mul_of_pos_left hs₂ (by norm_num)
+  dsimp
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith only [h₁, h₂]
+
 end SolipsisticPhysics
