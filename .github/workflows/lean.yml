@@ -1,0 +1,21 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update-claim-table.py --check
+      - uses: leanprover/lean-action@v1
+        with:
+          build: "true"
+      - run: lake env lean SolipsisticPhysics/Audit.lean

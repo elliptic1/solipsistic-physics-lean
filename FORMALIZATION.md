@@ -3,6 +3,7 @@
 ## Progress
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
+Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Physics/tree/bcfc7e55b6dea5b69d9a139a5f1fcdba0791d06b). Changes since the local source used for the initial pass affect the opening prose, illustrations, and typesetting.
 
 44 proved, 16 stated, 32 stuck, 0 todo, 26 informal-not-formalizable.
 
