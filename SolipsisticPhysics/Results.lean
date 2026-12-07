@@ -478,4 +478,8 @@ theorem modified_asymptotic_factor (H r0 : ℝ) (hr0 : r0 ≠ 0) :
   field_simp
   ring
 
+-- A26 worldlineIndicator
+def worldlineIndicator {Event : Type} (W : Set Event) (x : Event) : ℝ :=
+  Set.indicator W (fun _ => 1) x
+
 end SolipsisticPhysics
