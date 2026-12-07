@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-7 proved, 13 stated, 32 stuck, 40 todo, 26 informal-not-formalizable.
+8 proved, 13 stated, 32 stuck, 39 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -34,7 +34,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C17 | 2.4 | Moving observer defines a rest frame along the worldline and a personal horizon. | stuck (Needs a worldline, boundary conditions and the causal past of the entire trajectory.) | — |
 | C18 | 3.1 | Landscape estimate of about 10^500 vacua and the hypothesis that only one supports awareness. | informal-not-formalizable | — |
 | C19 | 3.2 | The conscious system has tag one and every other system tag zero. | stated | `SolipsisticPhysics/Axioms.lean` · `TaggedObserver` |
-| C20 | 3.2 | Only the uniquely tagged system can have tag one. | todo | — |
+| C20 | 3.2 | Only the uniquely tagged system can have tag one. | proved | `SolipsisticPhysics/Results.lean` · `tag_one_unique` |
 | C21 | 3.2–3.4 | Collapse restricted to the tagged observer, unique sentience as initial data, cognitive exclusion and apparent minds. | informal-not-formalizable | — |
 | C22 | 3.3 | A positive coupling between neural and environmental entropy rates aligns their signs. | todo | — |
 | C23 | 4.1–4.2 | Scalar awareness field peaks near the observer, with a proposed curvature source and weak effects. | stuck (Published chapter supplies no evolution equation, source conservation law or detection scale.) | — |

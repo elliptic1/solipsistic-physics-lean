@@ -126,4 +126,10 @@ theorem offset_inertial_path (t v : ℝ) :
   have hcoord := congrFun h (1 : Fin 3)
   norm_num at hcoord
 
+-- C20 tag_one_unique
+theorem tag_one_unique {System : Type} (model : TaggedObserver System) :
+    ∃! s, model.tag s = 1 := by
+  obtain ⟨s, hs, hu⟩ := model.uniqueObserver
+  exact ⟨s, (model.tag_one_iff s).2 hs, fun t ht => hu t ((model.tag_one_iff t).1 ht)⟩
+
 end SolipsisticPhysics
