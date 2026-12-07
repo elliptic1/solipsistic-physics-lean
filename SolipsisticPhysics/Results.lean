@@ -347,4 +347,30 @@ theorem solar_area_entropy_bounds :
   · apply (div_lt_iff₀ (by positivity)).2
     linarith
 
+-- A18 solar_entropy_nats,solar_entropy_bits
+theorem solar_entropy_nats :
+    let S := horizonEntropy 1 (sphereArea 3000) (1.6 / 10^35)
+    10^77 < S ∧ S < 2 * 10^77 := by
+  have hp := Real.pi_gt_d2
+  have hq := Real.pi_lt_d2
+  dsimp [horizonEntropy, sphereArea]
+  constructor
+  · apply (lt_div_iff₀ (by positivity)).2
+    linarith
+  · apply (div_lt_iff₀ (by positivity)).2
+    linarith
+
+theorem solar_entropy_bits :
+    let bits := horizonEntropy 1 (sphereArea 3000) (1.6 / 10^35) / Real.log 2
+    10^77 < bits ∧ bits < 3 * 10^77 := by
+  have hlog₁ := Real.log_two_gt_d9
+  have hlog₂ := Real.log_two_lt_d9
+  have hlog : 0 < Real.log 2 := by linarith
+  dsimp
+  constructor
+  · apply (lt_div_iff₀ hlog).2
+    linarith [solar_entropy_nats.1]
+  · apply (div_lt_iff₀ hlog).2
+    linarith [solar_entropy_nats.2]
+
 end SolipsisticPhysics

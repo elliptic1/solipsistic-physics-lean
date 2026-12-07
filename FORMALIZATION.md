@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-25 proved, 14 stated, 32 stuck, 21 todo, 26 informal-not-formalizable.
+26 proved, 14 stated, 32 stuck, 20 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -76,7 +76,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A15 | Appendix 2.4 | The horizon is proposed to delimit definite reality and only one patch is real. | informal-not-formalizable | — |
 | A16 | Appendix 3.1 | The two Bekenstein–Hawking entropy expressions agree using the Planck length. | proved | `SolipsisticPhysics/Results.lean` · `entropy_planck_eq` |
 | A17 | Appendix 3.1 | At rounded radius 3000 m, area is about 1.13×10⁸ m² and entropy about 1.5×10⁵⁴ J/K. | proved | `SolipsisticPhysics/Results.lean` · `solar_area_entropy_bounds` |
-| A18 | Appendix 3.1 | Rounded solar black-hole entropy is between 10⁷⁷ and 2×10⁷⁷ nats, or between 10⁷⁷ and 3×10⁷⁷ bits. | todo | — |
+| A18 | Appendix 3.1 | Rounded solar black-hole entropy is between 10⁷⁷ and 2×10⁷⁷ nats, or between 10⁷⁷ and 3×10⁷⁷ bits. | proved | `SolipsisticPhysics/Results.lean` · `solar_entropy_nats`, `solar_entropy_bits` |
 | A19 | Appendix 3.2 | Bekenstein entropy inequality in terms of energy and enclosing radius. | stated | `SolipsisticPhysics/Axioms.lean` · `BekensteinBound` |
 | A20 | Appendix 3.2 | Area inequality follows from energy-radius bound only under an extra compactness hypothesis. | todo | — |
 | A21 | Appendix 3.3 | Experiential capacity and consciousness are interpreted as horizon information. | informal-not-formalizable | — |
