@@ -424,4 +424,35 @@ theorem modified_origin_limits (H r0 : ℝ) :
   · simpa only [hzero] using ht.tendsto
   · simpa [hzero] using ht.tendsto.inv₀ (by simp [hzero])
 
+-- A25 modified_horizon_iff,modified_no_horizon,modified_positive_horizon
+theorem modified_horizon_iff (H r0 r : ℝ) :
+    modifiedFactor H r0 r = 0 ↔ (H ^ 2 - (r0⁻¹) ^ 2) * r ^ 2 = 1 := by
+  have hd : 1 + (r / r0) ^ 2 ≠ 0 := by positivity
+  rw [modifiedFactor, sub_eq_zero, eq_comm, div_eq_iff hd, one_mul]
+  rw [div_eq_mul_inv, mul_pow]
+  constructor <;> intro h <;> linear_combination h
+
+theorem modified_no_horizon (H r0 : ℝ) (h : H ^ 2 ≤ (r0⁻¹) ^ 2) (r : ℝ) :
+    modifiedFactor H r0 r ≠ 0 := by
+  rw [ne_eq, modified_horizon_iff]
+  have := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) (sq_nonneg r)
+  linarith
+
+theorem modified_positive_horizon (H r0 : ℝ) (h : (r0⁻¹) ^ 2 < H ^ 2) :
+    ∃! r : ℝ, 0 < r ∧ modifiedFactor H r0 r = 0 := by
+  let q := H ^ 2 - (r0⁻¹) ^ 2
+  have hq : 0 < q := sub_pos.mpr h
+  have hs : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
+  have hsq := Real.sq_sqrt hq.le
+  refine ⟨1 / Real.sqrt q, ⟨by positivity, ?_⟩, ?_⟩
+  · rw [modified_horizon_iff]
+    change q * (1 / Real.sqrt q) ^ 2 = 1
+    rw [div_pow, hsq, one_pow, mul_div_cancel₀ _ (ne_of_gt hq)]
+  · intro r hr
+    rw [modified_horizon_iff] at hr
+    apply (eq_div_iff (ne_of_gt hs)).2
+    apply (sq_eq_sq₀ (mul_nonneg hr.1.le hs.le) zero_le_one).mp
+    rw [mul_pow, hsq, one_pow, mul_comm]
+    exact hr.2
+
 end SolipsisticPhysics
