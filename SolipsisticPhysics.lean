@@ -1,1 +1,1 @@
-import SolipsisticPhysics.Axioms
+import SolipsisticPhysics.Results

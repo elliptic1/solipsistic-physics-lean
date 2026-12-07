@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-0 proved, 8 stated, 33 stuck, 37 todo, 26 informal-not-formalizable.
+0 proved, 12 stated, 32 stuck, 48 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -17,17 +17,20 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C04 | 1, complementarity | Exterior and infalling accounts cannot be jointly witnessed by one observer. | stuck (Needs a global spacetime, communication protocol and specification of the records.) | — |
 | C05 | 1, universe-of-one | Exactly one system satisfies the distinguished awareness predicate. | stated | `SolipsisticPhysics/Axioms.lean` · `OneObserver` |
 | C06 | 2.1 | A distinguished timelike worldline is assigned radial coordinate zero, with regular geometry there. | stuck (Needs a smooth Lorentzian manifold and a Cartesian chart at the center.) | — |
-| C07 | 2.1 | Spherical line element has time coefficient minus A times c squared, radial coefficient B and the usual sphere factor. | todo | — |
-| C08 | 2.1 | A distinguished observer is claimed to require breaking spatial homogeneity. | stuck (A marked point can break symmetries of the marked structure without breaking homogeneity of the underlying metric.) | — |
+| C07 | 2.1 | Spherical line element has time coefficient minus A times c squared, radial coefficient B and the usual sphere factor. | stated | `SolipsisticPhysics/Results.lean` · `sphericalLineElement` |
+| C08 | 2.1 | Counterexample to required metric inhomogeneity: translations preserve constant spatial metric coefficients but move a marked origin. | todo | — |
 | C09 | 2.2 | Schwarzschild radius is twice G times mass divided by light speed squared. | todo | — |
 | C10 | 2.2 | Schwarzschild time factor vanishes exactly at this radius away from the origin. | todo | — |
 | C11 | 2.2 | Positive-mass Schwarzschild has a central curvature singularity and a global event horizon. | stuck (Requires verified curvature and extension across the coordinate horizon. The origin itself is excluded from the vacuum chart.) | — |
 | C11a | 2.2 | Ingoing radial coordinate expression extends the radial block across the coordinate horizon. | todo | — |
+| C11b | 2.2 | Given the Schwarzschild curvature scalar profile 12rₛ²/r⁶, it diverges at zero for positive rₛ. | todo | — |
 | C12 | 2.2 | Static de Sitter factor vanishes at the inverse of positive H and is positive inside. | todo | — |
-| C13 | 2.2 | Static de Sitter radial coefficient diverges at the horizon. Causal access for the central observer ends there. | todo | — |
+| C13 | 2.2 | Static de Sitter radial coefficient diverges from inside at the lapse zero. | todo | — |
+| C13a | 2.2 | Causal access for the central observer ends at the de Sitter event horizon. | stuck (Requires specifying the observer trajectory and verifying the causal past in an extension.) | — |
 | C14 | 2.2 | One de Sitter patch is designated actual, although the geometry permits equivalent centers. | informal-not-formalizable | — |
-| C15 | 2.3 | In a proposed inward-pulling geometry all geodesics might meet the observer's worldline. | stuck (No metric or quantification over curves is given. An explicit counterexample to spherical symmetry alone is possible in Minkowski space.) | — |
-| C16 | 2.3 | Influences might all be routed through the observer or restricted by an information horizon. | informal-not-formalizable | — |
+| C15 | 2.3 | An offset straight line can miss the observer forever, so a marked center alone does not force geodesic interception. | todo | — |
+| C15a | 2.3 | An inward-pulling metric might force every geodesic to meet the observer. | stuck (No specific metric, domain or class of geodesics is supplied.) | — |
+| C16 | 2.3 | A proposed causal relation factors every influence through some event on the observer worldline. | stated | `SolipsisticPhysics/Axioms.lean` · `ObserverMediation` |
 | C17 | 2.4 | Moving observer defines a rest frame along the worldline and a personal horizon. | stuck (Needs a worldline, boundary conditions and the causal past of the entire trajectory.) | — |
 | C18 | 3.1 | Landscape estimate of about 10^500 vacua and the hypothesis that only one supports awareness. | informal-not-formalizable | — |
 | C19 | 3.2 | The conscious system has tag one and every other system tag zero. | stated | `SolipsisticPhysics/Axioms.lean` · `TaggedObserver` |
@@ -45,57 +48,67 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C31 | 6.3–6.6 | Present records constrain history, false memories and personal continuity. Dinosaur and universe ages are illustrative inputs. | informal-not-formalizable | — |
 | C32 | 7.1 | Inflation addresses flatness and horizon puzzles. Fine-tuned constants permit structure and observers. | stuck (No inflationary potential, perturbation model or quantitative error criterion in the published section.) | — |
 | C33 | 7.2–7.3 | Particle horizon limits past visibility. Accelerated expansion can produce a distinct future event horizon. | stuck (Needs a scale factor over the relevant history and convergence of the conformal-time integrals.) | — |
+| C33a | 7.3 | For the concrete accelerated model a(t)=t² and light speed one, the future comoving horizon at time one is one. | todo | — |
 | C34 | 7.4 | Low initial entropy and memory accumulation align thermodynamic and experiential time. | informal-not-formalizable | — |
 | C35 | 7, §8.5 in print | Closed-universe quantum description is claimed to be trivial without an observer subsystem. | stuck (The published section does not specify the Hilbert space, observer algebra or gravitational model in which the cited result holds.) | — |
 | C36 | 7.6 | Andromeda light travel about 2.5 million years, and cosmos interpreted as arranged for one person. | informal-not-formalizable | — |
 | C37 | 8.1–8.3 | Big Bang starts cosmic time, low entropy and the observer's history. Apparent cosmic age is 13.8 billion years. | stuck (Needs a solution and a low-entropy measure. Age is an empirical input and the observer identification is interpretive.) | — |
 | C38 | 8.4–8.6 | Observer requirements explain initial conditions, fine-tuning and a first moment of awareness. | informal-not-formalizable | — |
 | C39 | 9 and Part III | Compatibility with observations, limited predictive power and philosophical consequences of the one-observer interpretation. | informal-not-formalizable | — |
+| A00 | Appendix notation | Four coordinates, mostly-plus signature, Einstein summation and natural units are conventions. Physical symbols denote their stated quantities. | informal-not-formalizable | — |
 | A01 | Appendix notation and 1.1 | Coordinate line element contracts the metric with the displacement twice. Sphere coefficients use sine squared. | todo | — |
 | A02 | Appendix 1.1 | Quoted solar-mass inputs give a radius between 2.9 and 3 km. | todo | — |
 | A03 | Appendix 1.2 | Reciprocal Schwarzschild radial factor can be written as radius divided by radius minus Schwarzschild radius. | todo | — |
 | A04 | Appendix 1.2 | Redshift and Schwarzschild coordinate-time divergence at the horizon. | stuck (Needs emitter/receiver assumptions and a trajectory. A reciprocal pole alone does not prove a time integral diverges.) | — |
 | A04a | Appendix 1.2 | The exterior radial null time contains a divergent logarithmic term at the Schwarzschild radius. | todo | — |
-| A05 | Appendix 1.2 | Radial fall from rest at exterior r₀ to zero has proper time π rₛ (r₀/rₛ)^(3/2)/(2c). | stuck (Needs radial geodesic first integral and an improper integral with endpoint control.) | — |
+| A05 | Appendix 1.2 | The angle integral obtained from the radial fall first integral gives the stated proper-time expression, in the equivalent form π r₀ √(r₀/rₛ)/(2c). | todo | — |
+| A05a | Appendix 1.2 | Derive the radial fall first integral and justify the endpoint substitution from rest at r₀ to zero. | stuck (The transformed integral and its estimate are checked. Derivation from the Schwarzschild metric and the original improper endpoints remains open.) | — |
+| A05b | Appendix 1.2 | The cosine-squared radius parametrization satisfies the radial energy first integral for a positive starting radius, mass radius and light speed. | todo | — |
 | A06 | Appendix 1.2 | At three Schwarzschild radii the coefficient is about eight and elapsed time about 80 microseconds for the rounded solar inputs. | todo | — |
 | A07 | Appendix 1.3 | A mental mass is constrained by a radius much less than one meter. | stuck (No detectability threshold or matter model is specified.) | — |
 | A08 | Appendix 2.1 | Static de Sitter uses H equal to square root of Λ/3 and the same sphere coefficients. | todo | — |
 | A09 | Appendix 2.2 | Positive static de Sitter horizon radius is 1/H in natural units. | todo | — |
 | A10 | Appendix 2.2 | 70 km/s/Mpc is about 2.3×10⁻¹⁸ per second and c/H about 1.3×10²⁶ meters or 14 billion light-years. | todo | — |
-| A11 | Appendix 2.2 | The Hubble radius is identified with the observable universe horizon. | stuck (False in general. The Hubble radius is an instantaneous scale and a particle horizon depends on the past expansion history.) | — |
+| A11 | Appendix 2.2 | The Hubble radius need not equal the particle horizon. For a(t)=t^(2/3) at time one, the particle radius is three and H is two thirds. | todo | — |
 | A12 | Appendix 2.3 | De Sitter temperature equals ℏH/(2πkB), with stated value about 2.8×10⁻³⁰ K and below 2.7 K. | todo | — |
 | A13 | Appendix 2.3 | Planck length equals square root of Gℏ/c³ and is approximately 1.6×10⁻³⁵ m. | todo | — |
 | A14 | Appendix 2.3 | De Sitter entropy uses horizon area and is of order 10¹²² kB. | todo | — |
 | A15 | Appendix 2.4 | The horizon is proposed to delimit definite reality and only one patch is real. | informal-not-formalizable | — |
 | A16 | Appendix 3.1 | The two Bekenstein–Hawking entropy expressions agree using the Planck length. | todo | — |
 | A17 | Appendix 3.1 | At rounded radius 3000 m, area is about 1.13×10⁸ m² and entropy about 1.5×10⁵⁴ J/K. | todo | — |
-| A18 | Appendix 3.1 | Solar black-hole entropy has order 10⁷⁷ bits. | stuck (Setting kB to one yields entropy in natural-log units. Conversion to bits requires division by ln 2, which preserves order of magnitude.) | — |
+| A18 | Appendix 3.1 | Rounded solar black-hole entropy is between 10⁷⁷ and 2×10⁷⁷ nats, or between 10⁷⁷ and 3×10⁷⁷ bits. | todo | — |
 | A19 | Appendix 3.2 | Bekenstein entropy inequality in terms of energy and enclosing radius. | stated | `SolipsisticPhysics/Axioms.lean` · `BekensteinBound` |
 | A20 | Appendix 3.2 | Area inequality follows from energy-radius bound only under an extra compactness hypothesis. | todo | — |
 | A21 | Appendix 3.3 | Experiential capacity and consciousness are interpreted as horizon information. | informal-not-formalizable | — |
 | A22 | Appendix 4.1 | General diagonal areal-radius ansatz in a suitable chart. | stuck (Spherical symmetry alone allows a time-radius cross term. Diagonal areal coordinates require a coordinate choice and can fail on null-radius loci.) | — |
-| A23 | Appendix 4.2 | Coefficient limits one imply a smooth Minkowski approach at the center. | todo | — |
+| A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | todo | — |
 | A24 | Appendix 4.3 | Modified de Sitter rational factor and its reciprocal approach one at the origin. | todo | — |
-| A25 | Appendix 4.3 | Modified metric allegedly approaches standard de Sitter at radii much larger than r₀ and has a horizon near 1/H. | todo | — |
+| A25 | Appendix 4.3 | The modified lapse has a unique positive zero exactly in the positive-root regime H² greater than 1/r₀² for nonzero r₀. Otherwise it has no zero. | todo | — |
+| A25a | Appendix 4.3 | For nonzero smoothing scale the modified lapse tends to a finite constant at large radius. | todo | — |
 | A26 | Appendix 5.1 | Ideal scalar is the indicator of membership on the worldline. | todo | — |
 | A27 | Appendix 5.2 | Gaussian profile attains one at zero and is strictly below one elsewhere at positive width. Suggested width 10 cm is a model input. | todo | — |
 | A28 | Appendix 5.3 | Appendix couples αΨ² times the metric to the Einstein equation. | stated | `SolipsisticPhysics/Axioms.lean` · `MetricSourceEquation` |
-| A29 | Appendix 5.3 | The metric-proportional source is a localized effective energy density. | stuck (For mostly-plus signature and unit timelike velocity, contraction gives minus αΨ². A separately conserved metric-proportional source must have constant coefficient.) | — |
-| A30 | Appendix 5.4 | Displayed coupling estimate is of order 10⁻¹³ and dimensionless. | todo | — |
-| A31 | Appendix 6.1 | Nonnegative thermodynamic entropy rate, and universe entropy 10¹⁰³ kB including cosmological horizon. | stuck (Physical postulate and empirical estimate. Including the A14 horizon entropy conflicts with the indicated order.) | — |
+| A29 | Appendix 5.3 | For unit timelike velocity and mostly-plus signature, the effective energy density of the metric-proportional source is minus αΨ². | todo | — |
+| A30 | Appendix 5.4 | The printed arithmetic yields a value between 10⁻⁴ and 2×10⁻⁴ rather than 10⁻¹³. | todo | — |
+| A30a | Appendix 5.4 | The coefficient is called dimensionless and small enough to evade observation. | stuck (Under the displayed source equation α has stress-energy units for dimensionless Ψ. No independent detection threshold or unit convention fixes the proposed bound.) | — |
+| A31 | Appendix 6.1 | The thermodynamic entropy rate of an isolated system is nonnegative. | stated | `SolipsisticPhysics/Axioms.lean` · `IsolatedEntropyRate` |
+| A31a | Appendix 6.1 | A total entropy near 10¹⁰³ kB cannot include a component of at least 10¹²² kB if the total is at least the component. | todo | — |
 | A32 | Appendix 6.2 | Brain entropy strictly increases and is estimated by kB ln of distinguishable configurations, with 10¹¹ neurons and 10¹⁵ synapses. | stuck (No monotonic brain-state model or map from counts to accessible microstates.) | — |
 | A33 | Appendix 6.3 | Positive brain-to-universe entropy-rate proportionality, with factor of order 10¹⁰⁰. | stated | `SolipsisticPhysics/Axioms.lean` · `EntropyCoupling` |
-| A34 | Appendix 7.1 | Born weights of a normalized finite state form a probability distribution and a measurement yields a basis state. | todo | — |
+| A34 | Appendix 7.1 | Born weights of a normalized finite state are nonnegative and sum to one. | todo | — |
+| A34a | Appendix 7.1 | An ideal basis measurement outcome returns the corresponding basis vector, with real amplitudes zero and one. | stated | `SolipsisticPhysics/Axioms.lean` · `BasisOutcome` |
 | A35 | Appendix 7.2 | Observer operator is multiplication by Ψ in the position representation and is claimed to be a projection. | todo | — |
-| A36 | Appendix 7.2 | The proposed denominator normalizes the post-measurement state. | todo | — |
+| A36 | Appendix 7.2 | The denominator normalizes nonzero finite projection branches. A weight of one half gives a counterexample to general normalization. | todo | — |
 | A37 | Appendix 7.2 | Unobserved superpositions persist indefinitely. | stuck (Needs a dynamical law and an environment model.) | — |
 | A38 | Appendix 7.3 | An unknown quantum state cannot be universally cloned. | todo | — |
 | A39 | Appendix 7.3 | Black-hole complementarity interpreted as one accessible copy of information. | stuck (No observer-access or quantum-gravity model is provided.) | — |
 | A40 | Appendix 8.1 | First Friedmann equation includes density, spatial curvature and cosmological constant. | stated | `SolipsisticPhysics/Axioms.lean` · `FriedmannEquations.expansion` |
 | A41 | Appendix 8.1 | Second Friedmann equation relates acceleration to density plus three times pressure and Λ. | stated | `SolipsisticPhysics/Axioms.lean` · `FriedmannEquations.acceleration_eq` |
+| A41a | Appendix 8.1 | The concrete flat model a(t)=t² solves both Friedmann equations with zero Λ and pressure equal to minus two thirds of the specified density. | todo | — |
 | A42 | Appendix 8.2 | Critical density 3H²/(8πG) is about 9.5×10⁻²⁷ kg/m³. Flatness with Λ requires total effective density. | todo | — |
 | A43 | Appendix 8.2–8.3 | Observed density close to critical within 1%, Λ of order 10⁻⁵² m⁻² and anthropic necessity. | informal-not-formalizable | — |
-| A44 | Appendix 9 | Reduced flat Friedmann formula and repeated formulas A01, A09, A16, A20, A28 and A35. Collapse is printed without normalization. | todo | — |
+| A44 | Appendix 9 | The first Friedmann equation reduces to the displayed flat form at k=0. | todo | — |
+| A44a | Appendix 9 | The unnormalized collapse formula is repeated along with A01, A09, A16, A20 and A28. | stuck (For a normalized state the undivided projection is generally subnormalized. See A35–A36 for the normalization issue.) | — |
 | D01 | Physics draft, metric proposals | Linear lapse choice from review, radial information profile and observer potential. Information function unspecified. | todo | — |
 | D02 | Physics draft, field coupling | Rank-one source with four-velocity and f(Ψ), taking f(Ψ)=λΨ² as suggested by the review. | stated | `SolipsisticPhysics/Axioms.lean` · `RankOneSourceEquation` |
 | D03 | Physics draft, internal experience | Sleep weakens coupling and memories constrain current reconstructions of past states. | informal-not-formalizable | — |
@@ -109,8 +122,19 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | D11 | Cosmology draft, 10.1 | Penrose initial-state fraction estimated at one in 10^(10^123). | stuck (Needs phase-space measure and entropy normalization.) | — |
 | D12 | Physics draft, 4.2 | Four-dimensional spacetime embedded in a larger bulk, with candidate fifth coordinate or an eleven-dimensional model. | informal-not-formalizable | — |
 | D13 | Cosmology draft, 8.1 | Flat Friedmann equation uses H = ȧ/a and the physical plus observer-field densities. The vacuum term retains c² in ordinary units. | stuck (See A40 and A44 in natural units. No evolution law or homogeneous model for the added density is specified.) | — |
-| D14 | Cosmology draft, 8.2 | Observer-centered FLRW line element in the flat case. The draft calls constant-time slices three-spheres. | todo | — |
+| D14 | Cosmology draft, 8.2 | Observer-centered FLRW line element, with the flat case given by k=0 in the formula. | todo | — |
+| D14a | Cosmology draft, 8.2 | Flat FLRW constant-time slices are described as three-spheres. | stuck (The printed k=0 spatial metric is locally Euclidean. Round three-spheres have positive spatial curvature. No global topology is specified.) | — |
 | D15 | Cosmology draft, 8.1 | Weight cosmic histories by observer presence and perturb the inflaton potential by αΨ times an interaction potential. | stuck (No history measure, interactions or slow-roll parameters are fixed.) | — |
 | D16 | Physics draft, 2.3 | Every causal path could be required to intersect W. The observer's geodesic could be the only complete one. | stuck (Needs a concrete spacetime and a causal relation. C15 illustrates an offset inertial path in a flat model.) | — |
 | D17 | Glossary | CMB recombination age about 380,000 years, dark energy fraction about 68%, and inflation interval around 10⁻³⁶ to 10⁻³² seconds. | informal-not-formalizable | — |
 | D18 | Glossary | Definitions of horizons, line elements, geodesics, worldlines, entropy, awareness and related terms are used with the chapter and appendix entries. | informal-not-formalizable | — |
+
+## Interpretations and scope
+
+- The metric results use coordinate expressions. A zero of a static lapse identifies a candidate horizon. A global event horizon requires a causal extension and a specified observer or asymptotic region. Lean's real inverse is total at zero, so coordinate divergences are expressed as one-sided limits.
+- The Friedmann equations and proposed observer sources are conditional structures. The draft's velocity-product source and the appendix's metric-proportional source are distinct. The second law, the entropy formulas and Born's rule are physical inputs to their respective calculations.
+- Numerical results use the book's rounded inputs and explicit intervals. The Hubble distance conversion uses 1 Mpc = 3.086 × 10²² m and 1 light-year = 9.461 × 10¹⁵ m as rounded inputs. Observational confidence levels and historical estimates are outside those arithmetic checks.
+- The draft's linear solipsism potential uses the explicit weak-field lapse convention 1 + 2Φ with light speed one. Its zero is an algebraic result. The weak-field approximation cannot establish a horizon there.
+- Entropy expressed in units of kB is in nats. Divide by ln 2 to convert to bits. The Gaussian is interpreted as exp(−r²/(2σ²)). The collapse tests use diagonal multiplication on finite position coordinates, which already exposes the normalization error for any weight strictly between zero and one.
+
+
