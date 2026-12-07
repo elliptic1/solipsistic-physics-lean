@@ -59,4 +59,14 @@ theorem ingoing_radial_change (F dv dr : ℝ) (hF : F ≠ 0) :
 theorem ingoing_radial_determinant (F : ℝ) :
     (-F) * 0 - (1 : ℝ) * 1 = -1 := by ring
 
+-- C11b kretschmann_profile_diverges
+/-- The Schwarzschild Kretschmann scalar profile diverges as r approaches
+zero from the positive side. The curvature formula is the input here. -/
+theorem kretschmann_profile_diverges (rs : ℝ) (hrs : 0 < rs) :
+    Filter.Tendsto (fun r : ℝ => 12 * rs ^ 2 / r ^ 6)
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop := by
+  have hinv := (Filter.tendsto_pow_atTop (α := ℝ) (n := 6) (by decide)).comp tendsto_inv_nhdsGT_zero
+  have h := hinv.const_mul_atTop (show 0 < 12 * rs ^ 2 by positivity)
+  simpa only [Function.comp_apply, inv_pow, div_eq_mul_inv] using h
+
 end SolipsisticPhysics
