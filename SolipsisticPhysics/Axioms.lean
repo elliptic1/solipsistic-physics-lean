@@ -16,11 +16,29 @@ structure TaggedObserver (System : Type) extends OneObserver System where
   tag_one_iff : ∀ s, tag s = 1 ↔ aware s
   tag_zero : ∀ s, ¬ aware s → tag s = 0
 
+/-- The proposed observer mediation condition, relative to a supplied
+causal relation and a set of events on the observer worldline. -/
+structure ObserverMediation {Event : Type} (worldline : Set Event)
+    (causallyPrecedes : Event → Event → Prop) : Prop where
+  factors_through_observer : ∀ a b, causallyPrecedes a b →
+    ∃ w ∈ worldline, causallyPrecedes a w ∧ causallyPrecedes w b
+
+/-- A basis measurement in the textbook outcome model. The recorded
+state is modeled by an amplitude for each basis position. -/
+structure BasisOutcome {Index : Type} (amplitudes : Index → ℝ) (outcome : Index) : Prop where
+  selected : amplitudes outcome = 1
+  rejected : ∀ i, i ≠ outcome → amplitudes i = 0
+
 /-- The proposed entropy-rate coupling, supplied as an assumption at a given time. -/
 structure EntropyCoupling (brainRate otherRate : ℝ) where
   factor : ℝ
   factor_pos : 0 < factor
   rate_eq : otherRate = factor * brainRate
+
+/-- The thermodynamic second law as stated for the rate of entropy change
+of an isolated system. -/
+structure IsolatedEntropyRate (rate : ℝ) : Prop where
+  nonnegative : 0 ≤ rate
 
 /-- The appendix's entropy bound, used as a physical assumption for a system
 within its domain of applicability. -/
