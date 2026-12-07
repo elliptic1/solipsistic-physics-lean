@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-40 proved, 15 stated, 32 stuck, 5 todo, 26 informal-not-formalizable.
+41 proved, 15 stated, 32 stuck, 4 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -105,7 +105,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A40 | Appendix 8.1 | First Friedmann equation includes density, spatial curvature and cosmological constant. | stated | `SolipsisticPhysics/Axioms.lean` · `FriedmannEquations.expansion` |
 | A41 | Appendix 8.1 | Second Friedmann equation relates acceleration to density plus three times pressure and Λ. | stated | `SolipsisticPhysics/Axioms.lean` · `FriedmannEquations.acceleration_eq` |
 | A41a | Appendix 8.1 | The concrete flat model a(t)=t² solves both Friedmann equations with zero Λ and pressure equal to minus two thirds of the specified density. | proved | `SolipsisticPhysics/Results.lean` · `power_law_friedmann_model` |
-| A42 | Appendix 8.2 | Critical density 3H²/(8πG) is about 9.5×10⁻²⁷ kg/m³. Flatness with Λ requires total effective density. | todo | — |
+| A42 | Appendix 8.2 | Critical density 3H²/(8πG) is about 9.5×10⁻²⁷ kg/m³. Flatness with Λ requires total effective density. | proved | `SolipsisticPhysics/Results.lean` · `criticalDensity`, `flat_total_density`, `quoted_critical_density_bounds` |
 | A43 | Appendix 8.2–8.3 | Observed density close to critical within 1%, Λ of order 10⁻⁵² m⁻² and anthropic necessity. | informal-not-formalizable | — |
 | A44 | Appendix 9 | The first Friedmann equation reduces to the displayed flat form at k=0. | todo | — |
 | A44a | Appendix 9 | The unnormalized collapse formula is repeated along with A01, A09, A16, A20 and A28. | stuck (For a normalized state the undivided projection is generally subnormalized. See A35–A36 for the normalization issue.) | — |

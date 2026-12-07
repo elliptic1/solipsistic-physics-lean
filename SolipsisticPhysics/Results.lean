@@ -603,4 +603,31 @@ theorem power_law_friedmann_model (G t : ℝ) (hG : 0 < G) (ht : 0 < t) :
     field_simp
     ring
 
+-- A42 criticalDensity,flat_total_density,quoted_critical_density_bounds
+def criticalDensity (G H : ℝ) : ℝ := 3 * H ^ 2 / (8 * Real.pi * G)
+
+theorem flat_total_density (G H ρ Λ a : ℝ) (hG : 0 < G)
+    (h : H ^ 2 = firstFriedmannRHS G ρ 0 a Λ) :
+    ρ + Λ / (8 * Real.pi * G) = criticalDensity G H := by
+  simp [firstFriedmannRHS] at h
+  unfold criticalDensity
+  apply (eq_div_iff (by positivity)).2
+  calc
+    (ρ + Λ / (8 * Real.pi * G)) * (8 * Real.pi * G) =
+        ρ * (8 * Real.pi * G) + Λ := by
+          field_simp
+    _ = 3 * H ^ 2 := by linarith
+
+theorem quoted_critical_density_bounds :
+    9.4 / 10^27 < criticalDensity (6.67 / 10^11) (2.3 / 10^18) ∧
+      criticalDensity (6.67 / 10^11) (2.3 / 10^18) < 9.5 / 10^27 := by
+  have hp := Real.pi_gt_d2
+  have hq := Real.pi_lt_d2
+  unfold criticalDensity
+  constructor
+  · apply (lt_div_iff₀ (by positivity)).2
+    linarith
+  · apply (div_lt_iff₀ (by positivity)).2
+    linarith
+
 end SolipsisticPhysics
