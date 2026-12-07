@@ -396,4 +396,17 @@ theorem energy_bound_does_not_imply_area_bound :
   · simp [horizonEntropy, sphereArea, planckLength]
     linarith [Real.pi_pos]
 
+-- A23 origin_limits_do_not_imply_smoothness
+theorem origin_limits_do_not_imply_smoothness :
+    Filter.Tendsto (fun r : ℝ => 1 + |r|) (nhds 0) (nhds 1) ∧
+      ¬ DifferentiableAt ℝ (fun r : ℝ => 1 + |r|) 0 := by
+  constructor
+  · have h : ContinuousAt (fun r : ℝ => 1 + |r|) 0 :=
+      (continuous_const.add continuous_abs).continuousAt
+    simpa using h.tendsto
+  · intro h
+    have habs := h.sub (differentiableAt_const (𝕜 := ℝ) (c := (1 : ℝ)))
+    apply not_differentiableAt_abs_zero
+    simpa using habs
+
 end SolipsisticPhysics

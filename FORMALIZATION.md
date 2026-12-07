@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-27 proved, 14 stated, 32 stuck, 19 todo, 26 informal-not-formalizable.
+28 proved, 14 stated, 32 stuck, 18 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -81,7 +81,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A20 | Appendix 3.2 | Area inequality follows from energy-radius bound only under an extra compactness hypothesis. | proved | `SolipsisticPhysics/Results.lean` · `area_bound_of_compactness`, `energy_bound_does_not_imply_area_bound` |
 | A21 | Appendix 3.3 | Experiential capacity and consciousness are interpreted as horizon information. | informal-not-formalizable | — |
 | A22 | Appendix 4.1 | General diagonal areal-radius ansatz in a suitable chart. | stuck (Spherical symmetry alone allows a time-radius cross term. Diagonal areal coordinates require a coordinate choice and can fail on null-radius loci.) | — |
-| A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | todo | — |
+| A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | proved | `SolipsisticPhysics/Results.lean` · `origin_limits_do_not_imply_smoothness` |
 | A24 | Appendix 4.3 | Modified de Sitter rational factor and its reciprocal approach one at the origin. | todo | — |
 | A25 | Appendix 4.3 | The modified lapse has a unique positive zero exactly in the positive-root regime H² greater than 1/r₀² for nonzero r₀. Otherwise it has no zero. | todo | — |
 | A25a | Appendix 4.3 | For nonzero smoothing scale the modified lapse tends to a finite constant at large radius. | todo | — |
