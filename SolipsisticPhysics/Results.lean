@@ -155,4 +155,11 @@ theorem solar_radius_bounds :
       schwarzschildRadius (6.67 / 10^11) (2 * 10^30) (3 * 10^8) < 3000 := by
   norm_num [schwarzschildRadius]
 
+-- A03 schwarzschild_radial_reciprocal
+theorem schwarzschild_radial_reciprocal (rs r : ℝ) (hr : r ≠ 0) :
+    (schwarzschildFactor rs r)⁻¹ = r / (r - rs) := by
+  have h : schwarzschildFactor rs r = (r - rs) / r := by
+    rw [schwarzschildFactor, sub_div, div_self hr]
+  rw [h, inv_div]
+
 end SolipsisticPhysics
