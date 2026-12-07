@@ -552,4 +552,32 @@ theorem normalized_projection_weight {ι : Type} [Fintype ι]
   simp_rw [div_pow, Real.sq_sqrt h.le, mul_pow, hw]
   rw [← Finset.sum_div, div_self (ne_of_gt h)]
 
+-- A38 no_linear_cloning
+/-- The (0,1) output amplitude of a universal two-level cloner would
+have to be a linear function of the input, yet it is zero on both basis
+vectors and nonzero on their normalized sum. -/
+theorem no_linear_cloning :
+    ¬ ∃ f : (Fin 2 → ℂ) →ₗ[ℂ] ℂ, ∀ ψ : Fin 2 → ℂ,
+      Complex.normSq (ψ 0) + Complex.normSq (ψ 1) = 1 →
+        f ψ = ψ 0 * ψ 1 := by
+  rintro ⟨f, hf⟩
+  let e0 : Fin 2 → ℂ := ![1, 0]
+  let e1 : Fin 2 → ℂ := ![0, 1]
+  have h0 : f e0 = 0 := by simpa [e0] using hf e0 (by simp [e0])
+  have h1 : f e1 = 0 := by simpa [e1] using hf e1 (by simp [e1])
+  let z : ℂ := (1 + Complex.I) / 2
+  have hz : Complex.normSq z = 1 / 2 := by
+    norm_num [z, Complex.div_re, Complex.div_im, Complex.normSq_apply]
+  let ψ := z • (e0 + e1)
+  have hψ0 : ψ 0 = z := by simp [ψ, e0, e1]
+  have hψ1 : ψ 1 = z := by simp [ψ, e0, e1]
+  have hψ := hf ψ (by rw [hψ0, hψ1, hz]; norm_num)
+  rw [hψ0, hψ1] at hψ
+  have hzero : f ψ = 0 := by simp [ψ, h0, h1]
+  have hnon : z ≠ 0 := by
+    intro h
+    rw [h, map_zero] at hz
+    norm_num at hz
+  exact mul_ne_zero hnon hnon (hψ.symm.trans hzero)
+
 end SolipsisticPhysics
