@@ -641,4 +641,10 @@ theorem linear_lapse_zero (α r : ℝ) (hα : α ≠ 0) :
   rw [eq_div_iff (mul_ne_zero (by norm_num) hα)]
   constructor <;> intro h <;> linear_combination h
 
+-- D07 scalar_potential_min
+theorem scalar_potential_min (m ψ : ℝ) (hm : m ≠ 0) :
+    0 ≤ m ^ 2 * (ψ - 1) ^ 2 ∧ (m ^ 2 * (ψ - 1) ^ 2 = 0 ↔ ψ = 1) := by
+  refine ⟨by positivity, ?_⟩
+  simp [mul_eq_zero, hm, sub_eq_zero]
+
 end SolipsisticPhysics

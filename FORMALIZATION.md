@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-43 proved, 15 stated, 32 stuck, 2 todo, 26 informal-not-formalizable.
+44 proved, 15 stated, 32 stuck, 1 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -115,7 +115,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | D04 | Cosmology draft, inflation and initial conditions | Inflation, 10⁻⁶² flatness and 10¹²⁰ vacuum mismatch, near-zero primordial entropy, vanishing scale factor and divergent density. | stuck (Reported estimates need reference epochs and conventions. Limits need a specific cosmology.) | — |
 | D05 | Cosmology draft, horizons | Comoving light horizon from inverse scale factor integrated over time. | stuck (Requires a specified scale factor and endpoint convergence.) | — |
 | D06 | Cosmology draft and cheat sheet, black holes | Schwarzschild geometry, entropy and bounds repeat C09–C11 and A16–A20. | informal-not-formalizable | — |
-| D07 | Review, proposed scalar model | Potential m²(Ψ−1)² is minimized at Ψ=1 for nonzero mass. | todo | — |
+| D07 | Review, proposed scalar model | Potential m²(Ψ−1)² is minimized at Ψ=1 for nonzero mass. | proved | `SolipsisticPhysics/Results.lean` · `scalar_potential_min` |
 | D08 | Review, action and localization | Proposed kinetic term, gravitational action and coupling to U squared are suggested to localize the field. | stuck (No boundary conditions or dynamics for U. A pointwise minimum at one does not produce spatial localization.) | — |
 | D09 | Cosmology draft, 8.2 | CMB temperature isotropy stated at one part in 10⁵. | informal-not-formalizable | — |
 | D10 | Cosmology draft, 9.4 | Solar-mass black hole evaporation lifetime stated as about 10⁶⁷ years. | stuck (Requires a mass-loss law and assumptions about which channels contribute.) | — |
