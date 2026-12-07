@@ -39,4 +39,13 @@ theorem translation_moves_marked_origin (shift : Fin 3 → ℝ) (h : shift ≠ 0
 -- C09 schwarzschildRadius
 def schwarzschildRadius (G M c : ℝ) : ℝ := 2 * G * M / c ^ 2
 
+-- C10 schwarzschildFactor_zero
+def schwarzschildFactor (rs r : ℝ) : ℝ := 1 - rs / r
+
+theorem schwarzschildFactor_zero (rs r : ℝ) (hr : r ≠ 0) :
+    schwarzschildFactor rs r = 0 ↔ r = rs := by
+  unfold schwarzschildFactor
+  rw [sub_eq_zero, eq_comm, div_eq_iff hr, one_mul]
+  exact eq_comm
+
 end SolipsisticPhysics
