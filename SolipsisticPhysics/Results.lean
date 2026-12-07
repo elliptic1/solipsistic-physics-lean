@@ -327,4 +327,10 @@ theorem deSitter_entropy_order :
   · apply (div_lt_iff₀ (by positivity)).2
     linarith
 
+-- A16 entropy_planck_eq
+theorem entropy_planck_eq (kB A G hbar c : ℝ) (hG : 0 < G) (hh : 0 < hbar) (hc : 0 < c) :
+    horizonEntropy kB A (planckLength G hbar c) = kB * c ^ 3 * A / (4 * G * hbar) := by
+  rw [horizonEntropy, planckLength, Real.sq_sqrt (by positivity)]
+  field_simp
+
 end SolipsisticPhysics
