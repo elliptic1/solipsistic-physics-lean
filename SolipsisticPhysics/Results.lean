@@ -523,4 +523,18 @@ theorem born_weights {ι : Type} [Fintype ι] (ψ : ι → ℂ)
     (∀ i, 0 ≤ Complex.normSq (ψ i)) ∧ ∑ i, Complex.normSq (ψ i) = 1 :=
   ⟨fun i => Complex.normSq_nonneg (ψ i), hψ⟩
 
+-- A35 multiplier_projection_iff
+theorem multiplier_projection_iff (w : ℝ) :
+    (∀ x : ℝ, w * (w * x) = w * x) ↔ w = 0 ∨ w = 1 := by
+  constructor
+  · intro h
+    have h1 := h 1
+    have hz : w * (w - 1) = 0 := by
+      simp only [mul_one] at h1
+      linear_combination h1
+    rcases mul_eq_zero.mp hz with hz | hz
+    · exact Or.inl hz
+    · exact Or.inr (sub_eq_zero.mp hz)
+  · rintro (rfl | rfl) x <;> simp
+
 end SolipsisticPhysics
