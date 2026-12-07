@@ -630,4 +630,9 @@ theorem quoted_critical_density_bounds :
   · apply (div_lt_iff₀ (by positivity)).2
     linarith
 
+-- A44 flat_friedmann
+theorem flat_friedmann (G ρ a Λ : ℝ) :
+    firstFriedmannRHS G ρ 0 a Λ = 8 * Real.pi * G * ρ / 3 + Λ / 3 := by
+  simp [firstFriedmannRHS]
+
 end SolipsisticPhysics
