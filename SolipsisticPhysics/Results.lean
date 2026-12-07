@@ -149,4 +149,10 @@ theorem power_law_future_horizon :
 def coordinateLineElement (g : Fin 4 → Fin 4 → ℝ) (dx : Fin 4 → ℝ) : ℝ :=
   ∑ i, ∑ j, g i j * dx i * dx j
 
+-- A02 solar_radius_bounds
+theorem solar_radius_bounds :
+    2900 < schwarzschildRadius (6.67 / 10^11) (2 * 10^30) (3 * 10^8) ∧
+      schwarzschildRadius (6.67 / 10^11) (2 * 10^30) (3 * 10^8) < 3000 := by
+  norm_num [schwarzschildRadius]
+
 end SolipsisticPhysics

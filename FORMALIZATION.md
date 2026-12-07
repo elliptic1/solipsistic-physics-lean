@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-10 proved, 14 stated, 32 stuck, 36 todo, 26 informal-not-formalizable.
+11 proved, 14 stated, 32 stuck, 35 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -57,7 +57,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C39 | 9 and Part III | Compatibility with observations, limited predictive power and philosophical consequences of the one-observer interpretation. | informal-not-formalizable | — |
 | A00 | Appendix notation | Four coordinates, mostly-plus signature, Einstein summation and natural units are conventions. Physical symbols denote their stated quantities. | informal-not-formalizable | — |
 | A01 | Appendix notation and 1.1 | Coordinate line element contracts the metric with the displacement twice. Sphere coefficients use sine squared. | stated | `SolipsisticPhysics/Results.lean` · `coordinateLineElement` |
-| A02 | Appendix 1.1 | Quoted solar-mass inputs give a radius between 2.9 and 3 km. | todo | — |
+| A02 | Appendix 1.1 | Quoted solar-mass inputs give a radius between 2.9 and 3 km. | proved | `SolipsisticPhysics/Results.lean` · `solar_radius_bounds` |
 | A03 | Appendix 1.2 | Reciprocal Schwarzschild radial factor can be written as radius divided by radius minus Schwarzschild radius. | todo | — |
 | A04 | Appendix 1.2 | Redshift and Schwarzschild coordinate-time divergence at the horizon. | stuck (Needs emitter/receiver assumptions and a trajectory. A reciprocal pole alone does not prove a time integral diverges.) | — |
 | A04a | Appendix 1.2 | The exterior radial null time contains a divergent logarithmic term at the Schwarzschild radius. | todo | — |
