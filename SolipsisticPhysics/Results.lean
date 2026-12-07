@@ -537,4 +537,19 @@ theorem multiplier_projection_iff (w : ℝ) :
     · exact Or.inr (sub_eq_zero.mp hz)
   · rintro (rfl | rfl) x <;> simp
 
+-- A36 collapse_normalization_counterexample,normalized_projection_weight
+theorem collapse_normalization_counterexample :
+    ((1 / 2 : ℝ) / Real.sqrt (1 / 2)) ^ 2 = 1 / 2 := by
+  rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 1 / 2)]
+  norm_num
+
+/-- The printed denominator works in the projection case, provided the
+branch weight is positive. -/
+theorem normalized_projection_weight {ι : Type} [Fintype ι]
+    (w ψ : ι → ℝ) (hw : ∀ i, w i ^ 2 = w i)
+    (h : 0 < ∑ i, w i * ψ i ^ 2) :
+    ∑ i, (w i * ψ i / Real.sqrt (∑ j, w j * ψ j ^ 2)) ^ 2 = 1 := by
+  simp_rw [div_pow, Real.sq_sqrt h.le, mul_pow, hw]
+  rw [← Finset.sum_div, div_self (ne_of_gt h)]
+
 end SolipsisticPhysics

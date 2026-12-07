@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-37 proved, 15 stated, 32 stuck, 8 todo, 26 informal-not-formalizable.
+38 proved, 15 stated, 32 stuck, 7 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -98,7 +98,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A34 | Appendix 7.1 | Born weights of a normalized finite state are nonnegative and sum to one. | proved | `SolipsisticPhysics/Results.lean` · `born_weights` |
 | A34a | Appendix 7.1 | An ideal basis measurement outcome returns the corresponding basis vector, with real amplitudes zero and one. | stated | `SolipsisticPhysics/Axioms.lean` · `BasisOutcome` |
 | A35 | Appendix 7.2 | Observer operator is multiplication by Ψ in the position representation and is claimed to be a projection. | proved | `SolipsisticPhysics/Results.lean` · `multiplier_projection_iff` |
-| A36 | Appendix 7.2 | The denominator normalizes nonzero finite projection branches. A weight of one half gives a counterexample to general normalization. | todo | — |
+| A36 | Appendix 7.2 | The denominator normalizes nonzero finite projection branches. A weight of one half gives a counterexample to general normalization. | proved | `SolipsisticPhysics/Results.lean` · `collapse_normalization_counterexample`, `normalized_projection_weight` |
 | A37 | Appendix 7.2 | Unobserved superpositions persist indefinitely. | stuck (Needs a dynamical law and an environment model.) | — |
 | A38 | Appendix 7.3 | An unknown quantum state cannot be universally cloned. | todo | — |
 | A39 | Appendix 7.3 | Black-hole complementarity interpreted as one accessible copy of information. | stuck (No observer-access or quantum-gravity model is provided.) | — |
