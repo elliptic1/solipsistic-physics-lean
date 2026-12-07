@@ -297,4 +297,17 @@ theorem deSitter_temperature_bounds :
   · apply (div_lt_iff₀ (by positivity)).2
     linarith
 
+-- A13 planckLength,planck_length_bounds
+def planckLength (G hbar c : ℝ) : ℝ := Real.sqrt (G * hbar / c ^ 3)
+
+theorem planck_length_bounds :
+    let ell := planckLength (6.67 / 10^11) (1.055 / 10^34) (3 * 10^8)
+    1.6 / 10^35 < ell ∧ ell < 1.7 / 10^35 := by
+  dsimp [planckLength]
+  constructor
+  · apply (Real.lt_sqrt (by norm_num)).2
+    norm_num
+  · apply (Real.sqrt_lt (by norm_num) (by norm_num)).2
+    norm_num
+
 end SolipsisticPhysics
