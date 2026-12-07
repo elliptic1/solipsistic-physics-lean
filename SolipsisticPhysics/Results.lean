@@ -92,4 +92,29 @@ theorem deSitterFactor_pos (H r : ℝ) (hH : 0 < H) (hr : 0 ≤ r) (h : r < 1 / 
   unfold deSitterFactor
   nlinarith
 
+-- C13 deSitter_radial_reciprocal,deSitter_radial_diverges
+theorem deSitter_radial_reciprocal (H r : ℝ) :
+    (deSitterFactor H r)⁻¹ = ((1 - H * r) * (1 + H * r))⁻¹ := by
+  congr 1
+  unfold deSitterFactor
+  ring
+
+theorem deSitter_radial_diverges (H : ℝ) (hH : 0 < H) :
+    Filter.Tendsto (fun r => (deSitterFactor H r)⁻¹)
+      (nhdsWithin (1 / H) (Set.Iio (1 / H))) Filter.atTop := by
+  have hcenter : deSitterFactor H (1 / H) = 0 :=
+    (deSitterFactor_zero H _ hH (by positivity)).2 rfl
+  have hc : Continuous (deSitterFactor H) := by unfold deSitterFactor; fun_prop
+  have hlim : Filter.Tendsto (deSitterFactor H)
+      (nhdsWithin (1 / H) (Set.Iio (1 / H))) (nhds 0) := by
+    simpa only [hcenter] using
+      ((hc.continuousAt (x := 1 / H)).continuousWithinAt (s := Set.Iio (1 / H))).tendsto
+  apply tendsto_inv_nhdsGT_zero.comp
+  apply tendsto_nhdsWithin_iff.mpr
+  refine ⟨hlim, ?_⟩
+  filter_upwards [self_mem_nhdsWithin,
+    eventually_nhdsWithin_of_eventually_nhds (eventually_gt_nhds (by positivity : 0 < 1 / H))]
+    with r hlt hpos
+  exact deSitterFactor_pos H r hH hpos.le hlt
+
 end SolipsisticPhysics
