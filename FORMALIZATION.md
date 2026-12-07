@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-4 proved, 13 stated, 32 stuck, 43 todo, 26 informal-not-formalizable.
+5 proved, 13 stated, 32 stuck, 42 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -24,7 +24,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C11 | 2.2 | Positive-mass Schwarzschild has a central curvature singularity and a global event horizon. | stuck (Requires verified curvature and extension across the coordinate horizon. The origin itself is excluded from the vacuum chart.) | — |
 | C11a | 2.2 | Ingoing radial coordinate expression extends the radial block across the coordinate horizon. | proved | `SolipsisticPhysics/Results.lean` · `ingoing_radial_change`, `ingoing_radial_determinant` |
 | C11b | 2.2 | Given the Schwarzschild curvature scalar profile 12rₛ²/r⁶, it diverges at zero for positive rₛ. | proved | `SolipsisticPhysics/Results.lean` · `kretschmann_profile_diverges` |
-| C12 | 2.2 | Static de Sitter factor vanishes at the inverse of positive H and is positive inside. | todo | — |
+| C12 | 2.2 | Static de Sitter factor vanishes at the inverse of positive H and is positive inside. | proved | `SolipsisticPhysics/Results.lean` · `deSitterFactor_zero`, `deSitterFactor_pos` |
 | C13 | 2.2 | Static de Sitter radial coefficient diverges from inside at the lapse zero. | todo | — |
 | C13a | 2.2 | Causal access for the central observer ends at the de Sitter event horizon. | stuck (Requires specifying the observer trajectory and verifying the causal past in an extension.) | — |
 | C14 | 2.2 | One de Sitter patch is designated actual, although the geometry permits equivalent centers. | informal-not-formalizable | — |

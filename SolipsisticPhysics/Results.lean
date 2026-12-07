@@ -69,4 +69,27 @@ theorem kretschmann_profile_diverges (rs : ℝ) (hrs : 0 < rs) :
   have h := hinv.const_mul_atTop (show 0 < 12 * rs ^ 2 by positivity)
   simpa only [Function.comp_apply, inv_pow, div_eq_mul_inv] using h
 
+-- C12 deSitterFactor_zero,deSitterFactor_pos
+def deSitterFactor (H r : ℝ) : ℝ := 1 - H ^ 2 * r ^ 2
+
+theorem deSitterFactor_zero (H r : ℝ) (hH : 0 < H) (hr : 0 ≤ r) :
+    deSitterFactor H r = 0 ↔ r = 1 / H := by
+  rw [eq_div_iff (ne_of_gt hH)]
+  have hprod := mul_nonneg hr hH.le
+  change 1 - H ^ 2 * r ^ 2 = 0 ↔ r * H = 1
+  constructor
+  · intro hz
+    have hsq : (r * H) ^ 2 = 1 := by nlinarith
+    exact (sq_eq_sq₀ hprod zero_le_one).mp (by simpa using hsq)
+  · intro hz
+    nlinarith [congrArg (fun x : ℝ => x ^ 2) hz]
+
+theorem deSitterFactor_pos (H r : ℝ) (hH : 0 < H) (hr : 0 ≤ r) (h : r < 1 / H) :
+    0 < deSitterFactor H r := by
+  have hlt := (lt_div_iff₀ hH).mp h
+  have hnon := mul_nonneg hr hH.le
+  have := mul_pos (sub_pos.mpr hlt) (by linarith : 0 < 1 + r * H)
+  unfold deSitterFactor
+  nlinarith
+
 end SolipsisticPhysics
