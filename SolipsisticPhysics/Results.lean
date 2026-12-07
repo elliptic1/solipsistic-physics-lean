@@ -249,4 +249,10 @@ theorem deSitter_hubble_sq (Λ : ℝ) (hΛ : 0 ≤ Λ) :
     (Real.sqrt (Λ / 3)) ^ 2 = Λ / 3 :=
   Real.sq_sqrt (by positivity)
 
+-- A09 deSitter_lambda_horizon
+theorem deSitter_lambda_horizon (Λ : ℝ) (hΛ : 0 < Λ) :
+    deSitterFactor (Real.sqrt (Λ / 3)) (1 / Real.sqrt (Λ / 3)) = 0 := by
+  have h : 0 < Real.sqrt (Λ / 3) := Real.sqrt_pos.2 (by positivity)
+  exact (deSitterFactor_zero _ _ h (by positivity)).2 rfl
+
 end SolipsisticPhysics

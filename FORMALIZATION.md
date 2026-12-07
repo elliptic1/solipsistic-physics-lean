@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-17 proved, 14 stated, 32 stuck, 29 todo, 26 informal-not-formalizable.
+18 proved, 14 stated, 32 stuck, 28 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -67,7 +67,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A06 | Appendix 1.2 | At three Schwarzschild radii the coefficient is about eight and elapsed time about 80 microseconds for the rounded solar inputs. | proved | `SolipsisticPhysics/Results.lean` · `radial_fall_three_radii_estimate` |
 | A07 | Appendix 1.3 | A mental mass is constrained by a radius much less than one meter. | stuck (No detectability threshold or matter model is specified.) | — |
 | A08 | Appendix 2.1 | Static de Sitter uses H equal to square root of Λ/3 and the same sphere coefficients. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_hubble_sq` |
-| A09 | Appendix 2.2 | Positive static de Sitter horizon radius is 1/H in natural units. | todo | — |
+| A09 | Appendix 2.2 | Positive static de Sitter horizon radius is 1/H in natural units. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_lambda_horizon` |
 | A10 | Appendix 2.2 | 70 km/s/Mpc is about 2.3×10⁻¹⁸ per second and c/H about 1.3×10²⁶ meters or 14 billion light-years. | todo | — |
 | A11 | Appendix 2.2 | The Hubble radius need not equal the particle horizon. For a(t)=t^(2/3) at time one, the particle radius is three and H is two thirds. | todo | — |
 | A12 | Appendix 2.3 | De Sitter temperature equals ℏH/(2πkB), with stated value about 2.8×10⁻³⁰ K and below 2.7 K. | todo | — |
