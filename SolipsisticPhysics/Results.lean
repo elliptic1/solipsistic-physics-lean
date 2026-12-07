@@ -333,4 +333,18 @@ theorem entropy_planck_eq (kB A G hbar c : ℝ) (hG : 0 < G) (hh : 0 < hbar) (hc
   rw [horizonEntropy, planckLength, Real.sq_sqrt (by positivity)]
   field_simp
 
+-- A17 solar_area_entropy_bounds
+theorem solar_area_entropy_bounds :
+    let A := sphereArea 3000
+    let S := horizonEntropy (1.38 / 10^23) A (1.6 / 10^35)
+    1.12 * 10^8 < A ∧ A < 1.14 * 10^8 ∧ 1.5 * 10^54 < S ∧ S < 1.6 * 10^54 := by
+  have hp := Real.pi_gt_d2
+  have hq := Real.pi_lt_d2
+  dsimp [sphereArea, horizonEntropy]
+  refine ⟨by linarith, by linarith, ?_, ?_⟩
+  · apply (lt_div_iff₀ (by positivity)).2
+    linarith
+  · apply (div_lt_iff₀ (by positivity)).2
+    linarith
+
 end SolipsisticPhysics
