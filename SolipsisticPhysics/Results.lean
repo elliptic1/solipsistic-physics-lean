@@ -509,4 +509,12 @@ theorem coupling_arithmetic :
       (10^3 : ℝ) / (3 * 10^8)^2 / (6.67 / 10^11) < 2 / 10^4 := by
   norm_num
 
+-- A31a entropy_estimates_incompatible
+theorem entropy_estimates_incompatible (total horizon : ℝ)
+    (hinclude : horizon ≤ total) (horizonEstimate : 10 ^ 122 ≤ horizon) :
+    ¬ total ≤ 10 ^ 104 := by
+  intro htotal
+  have himpossible := horizonEstimate.trans (hinclude.trans htotal)
+  norm_num at himpossible
+
 end SolipsisticPhysics
