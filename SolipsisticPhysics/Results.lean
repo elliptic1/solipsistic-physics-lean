@@ -455,4 +455,27 @@ theorem modified_positive_horizon (H r0 : ℝ) (h : (r0⁻¹) ^ 2 < H ^ 2) :
     rw [mul_pow, hsq, one_pow, mul_comm]
     exact hr.2
 
+-- A25a modified_asymptotic_factor
+theorem modified_asymptotic_factor (H r0 : ℝ) (hr0 : r0 ≠ 0) :
+    Filter.Tendsto (modifiedFactor H r0) Filter.atTop (nhds (1 - H ^ 2 * r0 ^ 2)) := by
+  have hinv : Filter.Tendsto (fun r : ℝ => r⁻¹) Filter.atTop (nhds 0) :=
+    tendsto_inv_atTop_zero
+  have hden : Filter.Tendsto (fun r : ℝ => 1 + (r0 * r⁻¹) ^ 2) Filter.atTop (nhds 1) := by
+    simpa using tendsto_const_nhds.add ((tendsto_const_nhds.mul hinv).pow 2 :
+      Filter.Tendsto (fun r => (r0 * r⁻¹) ^ 2) Filter.atTop (nhds ((r0 * 0) ^ 2)))
+  have hlim : Filter.Tendsto (fun r : ℝ => 1 - H ^ 2 * r0 ^ 2 / (1 + (r0 * r⁻¹) ^ 2))
+      Filter.atTop (nhds (1 - H ^ 2 * r0 ^ 2)) := by
+    simpa using tendsto_const_nhds.sub
+      (tendsto_const_nhds.div hden (one_ne_zero : (1 : ℝ) ≠ 0) :
+        Filter.Tendsto (fun r => H ^ 2 * r0 ^ 2 / (1 + (r0 * r⁻¹) ^ 2))
+          Filter.atTop (nhds (H ^ 2 * r0 ^ 2 / 1)))
+  apply hlim.congr'
+  filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with r hr
+  unfold modifiedFactor
+  have hr' := ne_of_gt hr
+  have hd₁ : 1 + (r0 * r⁻¹) ^ 2 ≠ 0 := by positivity
+  have hd₂ : 1 + (r / r0) ^ 2 ≠ 0 := by positivity
+  field_simp
+  ring
+
 end SolipsisticPhysics

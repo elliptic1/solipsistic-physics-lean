@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-30 proved, 14 stated, 32 stuck, 16 todo, 26 informal-not-formalizable.
+31 proved, 14 stated, 32 stuck, 15 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -84,7 +84,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | proved | `SolipsisticPhysics/Results.lean` · `origin_limits_do_not_imply_smoothness` |
 | A24 | Appendix 4.3 | Modified de Sitter rational factor and its reciprocal approach one at the origin. | proved | `SolipsisticPhysics/Results.lean` · `modifiedFactor`, `modified_origin_limits` |
 | A25 | Appendix 4.3 | The modified lapse has a unique positive zero exactly in the positive-root regime H² greater than 1/r₀² for nonzero r₀. Otherwise it has no zero. | proved | `SolipsisticPhysics/Results.lean` · `modified_horizon_iff`, `modified_no_horizon`, `modified_positive_horizon` |
-| A25a | Appendix 4.3 | For nonzero smoothing scale the modified lapse tends to a finite constant at large radius. | todo | — |
+| A25a | Appendix 4.3 | For nonzero smoothing scale the modified lapse tends to a finite constant at large radius. | proved | `SolipsisticPhysics/Results.lean` · `modified_asymptotic_factor` |
 | A26 | Appendix 5.1 | Ideal scalar is the indicator of membership on the worldline. | todo | — |
 | A27 | Appendix 5.2 | Gaussian profile attains one at zero and is strictly below one elsewhere at positive width. Suggested width 10 cm is a model input. | todo | — |
 | A28 | Appendix 5.3 | Appendix couples αΨ² times the metric to the Einstein equation. | stated | `SolipsisticPhysics/Axioms.lean` · `MetricSourceEquation` |
