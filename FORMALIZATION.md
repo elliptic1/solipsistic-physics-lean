@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-32 proved, 15 stated, 32 stuck, 13 todo, 26 informal-not-formalizable.
+33 proved, 15 stated, 32 stuck, 12 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -88,7 +88,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A26 | Appendix 5.1 | Ideal scalar is the indicator of membership on the worldline. | stated | `SolipsisticPhysics/Results.lean` · `worldlineIndicator` |
 | A27 | Appendix 5.2 | Gaussian profile attains one at zero and is strictly below one elsewhere at positive width. Suggested width 10 cm is a model input. | proved | `SolipsisticPhysics/Results.lean` · `gaussianProfile`, `gaussian_peak` |
 | A28 | Appendix 5.3 | Appendix couples αΨ² times the metric to the Einstein equation. | stated | `SolipsisticPhysics/Axioms.lean` · `MetricSourceEquation` |
-| A29 | Appendix 5.3 | For unit timelike velocity and mostly-plus signature, the effective energy density of the metric-proportional source is minus αΨ². | todo | — |
+| A29 | Appendix 5.3 | For unit timelike velocity and mostly-plus signature, the effective energy density of the metric-proportional source is minus αΨ². | proved | `SolipsisticPhysics/Results.lean` · `metric_source_energy_contraction` |
 | A30 | Appendix 5.4 | The printed arithmetic yields a value between 10⁻⁴ and 2×10⁻⁴ rather than 10⁻¹³. | todo | — |
 | A30a | Appendix 5.4 | The coefficient is called dimensionless and small enough to evade observation. | stuck (Under the displayed source equation α has stress-energy units for dimensionless Ψ. No independent detection threshold or unit convention fixes the proposed bound.) | — |
 | A31 | Appendix 6.1 | The thermodynamic entropy rate of an isolated system is nonnegative. | stated | `SolipsisticPhysics/Axioms.lean` · `IsolatedEntropyRate` |

@@ -493,4 +493,14 @@ theorem gaussian_peak (σ : ℝ) (hσ : 0 < σ) :
     apply Real.exp_lt_one_iff.mpr
     exact div_neg_of_neg_of_pos (by nlinarith [sq_pos_of_ne_zero hr]) (by positivity)
 
+-- A29 metric_source_energy_contraction
+theorem metric_source_energy_contraction (g : Fin 4 → Fin 4 → ℝ)
+    (u : Fin 4 → ℝ) (α ψ : ℝ) (hu : coordinateLineElement g u = -1) :
+    coordinateLineElement (fun i j => α * ψ ^ 2 * g i j) u = -α * ψ ^ 2 := by
+  unfold coordinateLineElement at *
+  simp_rw [show ∀ i j : Fin 4, α * ψ ^ 2 * g i j * u i * u j =
+    α * ψ ^ 2 * (g i j * u i * u j) from fun i j => by ring, ← Finset.mul_sum]
+  rw [hu]
+  ring
+
 end SolipsisticPhysics
