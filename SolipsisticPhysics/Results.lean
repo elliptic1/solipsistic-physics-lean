@@ -183,4 +183,24 @@ theorem schwarzschild_delay_diverges (rs : ℝ) (hrs : 0 < rs) :
       (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
   Real.tendsto_log_nhdsGT_zero.const_mul_atBot hrs
 
+-- A05 radial_fall_angle_integral,radial_fall_book_form
+/-- The remaining integral after the substitution r = r₀ cos² θ
+in the radial first integral. The geodesic first integral is an input. -/
+theorem radial_fall_angle_integral (r0 rs c : ℝ) :
+    (∫ θ in (0 : ℝ)..Real.pi / 2,
+      (2 * r0 * Real.sqrt (r0 / rs) / c) * Real.cos θ ^ 2) =
+      Real.pi * r0 * Real.sqrt (r0 / rs) / (2 * c) := by
+  rw [intervalIntegral.integral_const_mul, integral_cos_sq]
+  simp [Real.cos_pi_div_two]
+  ring
+
+theorem radial_fall_book_form (r0 rs c : ℝ) (hr0 : 0 < r0) (hrs : 0 < rs) :
+    Real.pi * r0 * Real.sqrt (r0 / rs) / (2 * c) =
+      (Real.pi * rs / (2 * c)) * (r0 / rs) ^ (3 / 2 : ℝ) := by
+  rw [show (3 / 2 : ℝ) = 1 / 2 + 1 by norm_num,
+    Real.rpow_add_one (ne_of_gt (div_pos hr0 hrs)), ← Real.sqrt_eq_rpow]
+  by_cases hc : c = 0
+  · simp [hc]
+  · field_simp
+
 end SolipsisticPhysics

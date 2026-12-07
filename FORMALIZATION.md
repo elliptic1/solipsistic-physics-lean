@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-13 proved, 14 stated, 32 stuck, 33 todo, 26 informal-not-formalizable.
+14 proved, 14 stated, 32 stuck, 32 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -61,7 +61,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A03 | Appendix 1.2 | Reciprocal Schwarzschild radial factor can be written as radius divided by radius minus Schwarzschild radius. | proved | `SolipsisticPhysics/Results.lean` · `schwarzschild_radial_reciprocal` |
 | A04 | Appendix 1.2 | Redshift and Schwarzschild coordinate-time divergence at the horizon. | stuck (Needs emitter/receiver assumptions and a trajectory. A reciprocal pole alone does not prove a time integral diverges.) | — |
 | A04a | Appendix 1.2 | The exterior radial null time contains a divergent logarithmic term at the Schwarzschild radius. | proved | `SolipsisticPhysics/Results.lean` · `schwarzschild_null_time_primitive`, `schwarzschild_delay_diverges` |
-| A05 | Appendix 1.2 | The angle integral obtained from the radial fall first integral gives the stated proper-time expression, in the equivalent form π r₀ √(r₀/rₛ)/(2c). | todo | — |
+| A05 | Appendix 1.2 | The angle integral obtained from the radial fall first integral gives the stated proper-time expression, in the equivalent form π r₀ √(r₀/rₛ)/(2c). | proved | `SolipsisticPhysics/Results.lean` · `radial_fall_angle_integral`, `radial_fall_book_form` |
 | A05a | Appendix 1.2 | Derive the radial fall first integral and justify the endpoint substitution from rest at r₀ to zero. | stuck (The transformed integral and its estimate are checked. Derivation from the Schwarzschild metric and the original improper endpoints remains open.) | — |
 | A05b | Appendix 1.2 | The cosine-squared radius parametrization satisfies the radial energy first integral for a positive starting radius, mass radius and light speed. | todo | — |
 | A06 | Appendix 1.2 | At three Schwarzschild radii the coefficient is about eight and elapsed time about 80 microseconds for the rounded solar inputs. | todo | — |
