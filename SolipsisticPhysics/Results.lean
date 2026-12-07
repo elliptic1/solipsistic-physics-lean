@@ -409,4 +409,19 @@ theorem origin_limits_do_not_imply_smoothness :
     apply not_differentiableAt_abs_zero
     simpa using habs
 
+-- A24 modifiedFactor,modified_origin_limits
+def modifiedFactor (H r0 r : ℝ) : ℝ := 1 - H ^ 2 * r ^ 2 / (1 + (r / r0) ^ 2)
+
+theorem modified_origin_limits (H r0 : ℝ) :
+    Filter.Tendsto (modifiedFactor H r0) (nhds 0) (nhds 1) ∧
+      Filter.Tendsto (fun r => (modifiedFactor H r0 r)⁻¹) (nhds 0) (nhds 1) := by
+  have hf : Continuous (modifiedFactor H r0) := by
+    unfold modifiedFactor
+    fun_prop (disch := intro r; positivity)
+  have hzero : modifiedFactor H r0 0 = 1 := by simp [modifiedFactor]
+  have ht : ContinuousAt (modifiedFactor H r0) 0 := hf.continuousAt
+  constructor
+  · simpa only [hzero] using ht.tendsto
+  · simpa [hzero] using ht.tendsto.inv₀ (by simp [hzero])
+
 end SolipsisticPhysics
