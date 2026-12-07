@@ -482,4 +482,15 @@ theorem modified_asymptotic_factor (H r0 : ℝ) (hr0 : r0 ≠ 0) :
 def worldlineIndicator {Event : Type} (W : Set Event) (x : Event) : ℝ :=
   Set.indicator W (fun _ => 1) x
 
+-- A27 gaussianProfile,gaussian_peak
+def gaussianProfile (σ r : ℝ) : ℝ := Real.exp (-r ^ 2 / (2 * σ ^ 2))
+
+theorem gaussian_peak (σ : ℝ) (hσ : 0 < σ) :
+    gaussianProfile σ 0 = 1 ∧ ∀ r ≠ 0, gaussianProfile σ r < 1 := by
+  constructor
+  · simp [gaussianProfile]
+  · intro r hr
+    apply Real.exp_lt_one_iff.mpr
+    exact div_neg_of_neg_of_pos (by nlinarith [sq_pos_of_ne_zero hr]) (by positivity)
+
 end SolipsisticPhysics
