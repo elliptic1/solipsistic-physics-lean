@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-35 proved, 15 stated, 32 stuck, 10 todo, 26 informal-not-formalizable.
+36 proved, 15 stated, 32 stuck, 9 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -95,7 +95,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A31a | Appendix 6.1 | A total entropy near 10¹⁰³ kB cannot include a component of at least 10¹²² kB if the total is at least the component. | proved | `SolipsisticPhysics/Results.lean` · `entropy_estimates_incompatible` |
 | A32 | Appendix 6.2 | Brain entropy strictly increases and is estimated by kB ln of distinguishable configurations, with 10¹¹ neurons and 10¹⁵ synapses. | stuck (No monotonic brain-state model or map from counts to accessible microstates.) | — |
 | A33 | Appendix 6.3 | Positive brain-to-universe entropy-rate proportionality, with factor of order 10¹⁰⁰. | stated | `SolipsisticPhysics/Axioms.lean` · `EntropyCoupling` |
-| A34 | Appendix 7.1 | Born weights of a normalized finite state are nonnegative and sum to one. | todo | — |
+| A34 | Appendix 7.1 | Born weights of a normalized finite state are nonnegative and sum to one. | proved | `SolipsisticPhysics/Results.lean` · `born_weights` |
 | A34a | Appendix 7.1 | An ideal basis measurement outcome returns the corresponding basis vector, with real amplitudes zero and one. | stated | `SolipsisticPhysics/Axioms.lean` · `BasisOutcome` |
 | A35 | Appendix 7.2 | Observer operator is multiplication by Ψ in the position representation and is claimed to be a projection. | todo | — |
 | A36 | Appendix 7.2 | The denominator normalizes nonzero finite projection branches. A weight of one half gives a counterexample to general normalization. | todo | — |

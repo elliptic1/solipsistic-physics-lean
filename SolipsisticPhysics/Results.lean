@@ -517,4 +517,10 @@ theorem entropy_estimates_incompatible (total horizon : ℝ)
   have himpossible := horizonEstimate.trans (hinclude.trans htotal)
   norm_num at himpossible
 
+-- A34 born_weights
+theorem born_weights {ι : Type} [Fintype ι] (ψ : ι → ℂ)
+    (hψ : ∑ i, Complex.normSq (ψ i) = 1) :
+    (∀ i, 0 ≤ Complex.normSq (ψ i)) ∧ ∑ i, Complex.normSq (ψ i) = 1 :=
+  ⟨fun i => Complex.normSq_nonneg (ψ i), hψ⟩
+
 end SolipsisticPhysics
