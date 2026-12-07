@@ -255,4 +255,14 @@ theorem deSitter_lambda_horizon (Λ : ℝ) (hΛ : 0 < Λ) :
   have h : 0 < Real.sqrt (Λ / 3) := Real.sqrt_pos.2 (by positivity)
   exact (deSitterFactor_zero _ _ h (by positivity)).2 rfl
 
+-- A10 hubble_distance_bounds
+theorem hubble_distance_bounds :
+    let H : ℝ := 70 * 1000 / (3.086 * 10^22)
+    let distance : ℝ := (3 * 10^8) / H
+    2.2 / 10^18 < H ∧ H < 2.4 / 10^18 ∧
+      1.3 * 10^26 < distance ∧ distance < 1.4 * 10^26 ∧
+      13 * 10^9 < distance / (9.461 * 10^15) ∧
+      distance / (9.461 * 10^15) < 15 * 10^9 := by
+  norm_num
+
 end SolipsisticPhysics
