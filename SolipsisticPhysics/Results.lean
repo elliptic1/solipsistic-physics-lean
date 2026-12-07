@@ -580,4 +580,27 @@ theorem no_linear_cloning :
     norm_num at hz
   exact mul_ne_zero hnon hnon (hψ.symm.trans hzero)
 
+-- A41a power_law_friedmann_model
+/-- The flat power-law model a(t) = t² solves the assumed Friedmann
+equations with the specified density and pressure. -/
+theorem power_law_friedmann_model (G t : ℝ) (hG : 0 < G) (ht : 0 < t) :
+    let a := fun x : ℝ => x ^ 2
+    let ρ := 3 / (2 * Real.pi * G * t ^ 2)
+    FriedmannEquations G (deriv a t / a t) ρ (-(2 / 3) * ρ) 0 (a t) 0 (deriv (deriv a) t) := by
+  have hspeed : deriv (fun x : ℝ => x ^ 2) = fun x => 2 * x := by
+    funext x
+    rw [deriv_pow_field]
+    norm_num
+  dsimp
+  rw [hspeed, deriv_const_mul_id]
+  constructor
+  · unfold firstFriedmannRHS
+    simp only [zero_div, sub_zero, add_zero]
+    field_simp
+    ring
+  · unfold accelerationFriedmannRHS
+    simp only [zero_div, add_zero]
+    field_simp
+    ring
+
 end SolipsisticPhysics

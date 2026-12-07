@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-39 proved, 15 stated, 32 stuck, 6 todo, 26 informal-not-formalizable.
+40 proved, 15 stated, 32 stuck, 5 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -104,7 +104,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A39 | Appendix 7.3 | Black-hole complementarity interpreted as one accessible copy of information. | stuck (No observer-access or quantum-gravity model is provided.) | — |
 | A40 | Appendix 8.1 | First Friedmann equation includes density, spatial curvature and cosmological constant. | stated | `SolipsisticPhysics/Axioms.lean` · `FriedmannEquations.expansion` |
 | A41 | Appendix 8.1 | Second Friedmann equation relates acceleration to density plus three times pressure and Λ. | stated | `SolipsisticPhysics/Axioms.lean` · `FriedmannEquations.acceleration_eq` |
-| A41a | Appendix 8.1 | The concrete flat model a(t)=t² solves both Friedmann equations with zero Λ and pressure equal to minus two thirds of the specified density. | todo | — |
+| A41a | Appendix 8.1 | The concrete flat model a(t)=t² solves both Friedmann equations with zero Λ and pressure equal to minus two thirds of the specified density. | proved | `SolipsisticPhysics/Results.lean` · `power_law_friedmann_model` |
 | A42 | Appendix 8.2 | Critical density 3H²/(8πG) is about 9.5×10⁻²⁷ kg/m³. Flatness with Λ requires total effective density. | todo | — |
 | A43 | Appendix 8.2–8.3 | Observed density close to critical within 1%, Λ of order 10⁻⁵² m⁻² and anthropic necessity. | informal-not-formalizable | — |
 | A44 | Appendix 9 | The first Friedmann equation reduces to the displayed flat form at k=0. | todo | — |
