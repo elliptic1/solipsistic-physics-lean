@@ -145,4 +145,8 @@ theorem power_law_future_horizon :
   rw [integral_Ioi_rpow_of_lt (by norm_num) (by norm_num)]
   norm_num
 
+-- A01 coordinateLineElement
+def coordinateLineElement (g : Fin 4 → Fin 4 → ℝ) (dx : Fin 4 → ℝ) : ℝ :=
+  ∑ i, ∑ j, g i j * dx i * dx j
+
 end SolipsisticPhysics
