@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-44 proved, 15 stated, 32 stuck, 1 todo, 26 informal-not-formalizable.
+44 proved, 16 stated, 32 stuck, 0 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -122,7 +122,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | D11 | Cosmology draft, 10.1 | Penrose initial-state fraction estimated at one in 10^(10^123). | stuck (Needs phase-space measure and entropy normalization.) | — |
 | D12 | Physics draft, 4.2 | Four-dimensional spacetime embedded in a larger bulk, with candidate fifth coordinate or an eleven-dimensional model. | informal-not-formalizable | — |
 | D13 | Cosmology draft, 8.1 | Flat Friedmann equation uses H = ȧ/a and the physical plus observer-field densities. The vacuum term retains c² in ordinary units. | stuck (See A40 and A44 in natural units. No evolution law or homogeneous model for the added density is specified.) | — |
-| D14 | Cosmology draft, 8.2 | Observer-centered FLRW line element, with the flat case given by k=0 in the formula. | todo | — |
+| D14 | Cosmology draft, 8.2 | Observer-centered FLRW line element, with the flat case given by k=0 in the formula. | stated | `SolipsisticPhysics/Results.lean` · `flrwLineElement` |
 | D14a | Cosmology draft, 8.2 | Flat FLRW constant-time slices are described as three-spheres. | stuck (The printed k=0 spatial metric is locally Euclidean. Round three-spheres have positive spatial curvature. No global topology is specified.) | — |
 | D15 | Cosmology draft, 8.1 | Weight cosmic histories by observer presence and perturb the inflaton potential by αΨ times an interaction potential. | stuck (No history measure, interactions or slow-roll parameters are fixed.) | — |
 | D16 | Physics draft, 2.3 | Every causal path could be required to intersect W. The observer's geodesic could be the only complete one. | stuck (Needs a concrete spacetime and a causal relation. C15 illustrates an offset inertial path in a flat model.) | — |

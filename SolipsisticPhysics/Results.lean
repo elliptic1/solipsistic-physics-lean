@@ -647,4 +647,10 @@ theorem scalar_potential_min (m ψ : ℝ) (hm : m ≠ 0) :
   refine ⟨by positivity, ?_⟩
   simp [mul_eq_zero, hm, sub_eq_zero]
 
+-- D14 flrwLineElement
+/-- FLRW chart expression in natural units with radial coordinate r and curvature k. -/
+def flrwLineElement (a k r θ dt dr dθ dφ : ℝ) : ℝ :=
+  -dt ^ 2 + a ^ 2 * (dr ^ 2 / (1 - k * r ^ 2) +
+    r ^ 2 * (dθ ^ 2 + Real.sin θ ^ 2 * dφ ^ 2))
+
 end SolipsisticPhysics
