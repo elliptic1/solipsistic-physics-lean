@@ -162,4 +162,25 @@ theorem schwarzschild_radial_reciprocal (rs r : ℝ) (hr : r ≠ 0) :
     rw [schwarzschildFactor, sub_div, div_self hr]
   rw [h, inv_div]
 
+-- A04a schwarzschild_null_time_primitive,schwarzschild_delay_diverges
+/-- An exterior radial null coordinate-time primitive in natural units. -/
+theorem schwarzschild_null_time_primitive (rs r : ℝ) (hrs : 0 < rs) (hr : rs < r) :
+    HasDerivAt (fun x => x + rs * Real.log (x - rs)) (schwarzschildFactor rs r)⁻¹ r := by
+  have hgap : r - rs ≠ 0 := ne_of_gt (sub_pos.mpr hr)
+  have hlog := (Real.hasDerivAt_log hgap).comp r ((hasDerivAt_id r).sub_const rs)
+  have h := (hasDerivAt_id' r).fun_add (hlog.const_mul rs)
+  rw [schwarzschild_radial_reciprocal _ _ (by linarith)]
+  have hderiv : r / (r - rs) = 1 + rs * (r - rs)⁻¹ := by
+    field_simp
+    ring
+  rw [hderiv]
+  simpa only [Function.comp_apply, id_eq, Pi.add_apply, mul_one] using h
+
+/-- The logarithmic part of the radial null time integral diverges as
+the exterior coordinate gap above the horizon tends to zero. -/
+theorem schwarzschild_delay_diverges (rs : ℝ) (hrs : 0 < rs) :
+    Filter.Tendsto (fun gap : ℝ => rs * Real.log gap)
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
+  Real.tendsto_log_nhdsGT_zero.const_mul_atBot hrs
+
 end SolipsisticPhysics
