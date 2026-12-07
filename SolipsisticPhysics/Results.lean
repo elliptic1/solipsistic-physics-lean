@@ -635,4 +635,10 @@ theorem flat_friedmann (G ρ a Λ : ℝ) :
     firstFriedmannRHS G ρ 0 a Λ = 8 * Real.pi * G * ρ / 3 + Λ / 3 := by
   simp [firstFriedmannRHS]
 
+-- D01 linear_lapse_zero
+theorem linear_lapse_zero (α r : ℝ) (hα : α ≠ 0) :
+    1 + 2 * (α * r) = 0 ↔ r = -1 / (2 * α) := by
+  rw [eq_div_iff (mul_ne_zero (by norm_num) hα)]
+  constructor <;> intro h <;> linear_combination h
+
 end SolipsisticPhysics

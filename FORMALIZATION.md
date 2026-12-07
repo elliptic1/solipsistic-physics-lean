@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-42 proved, 15 stated, 32 stuck, 3 todo, 26 informal-not-formalizable.
+43 proved, 15 stated, 32 stuck, 2 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -109,7 +109,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A43 | Appendix 8.2–8.3 | Observed density close to critical within 1%, Λ of order 10⁻⁵² m⁻² and anthropic necessity. | informal-not-formalizable | — |
 | A44 | Appendix 9 | The first Friedmann equation reduces to the displayed flat form at k=0. | proved | `SolipsisticPhysics/Results.lean` · `flat_friedmann` |
 | A44a | Appendix 9 | The unnormalized collapse formula is repeated along with A01, A09, A16, A20 and A28. | stuck (For a normalized state the undivided projection is generally subnormalized. See A35–A36 for the normalization issue.) | — |
-| D01 | Physics draft, metric proposals | Linear lapse choice from review, radial information profile and observer potential. Information function unspecified. | todo | — |
+| D01 | Physics draft, metric proposals | Linear lapse choice from review, radial information profile and observer potential. Information function unspecified. | proved | `SolipsisticPhysics/Results.lean` · `linear_lapse_zero` |
 | D02 | Physics draft, field coupling | Rank-one source with four-velocity and f(Ψ), taking f(Ψ)=λΨ² as suggested by the review. | stated | `SolipsisticPhysics/Axioms.lean` · `RankOneSourceEquation` |
 | D03 | Physics draft, internal experience | Sleep weakens coupling and memories constrain current reconstructions of past states. | informal-not-formalizable | — |
 | D04 | Cosmology draft, inflation and initial conditions | Inflation, 10⁻⁶² flatness and 10¹²⁰ vacuum mismatch, near-zero primordial entropy, vanishing scale factor and divergent density. | stuck (Reported estimates need reference epochs and conventions. Limits need a specific cosmology.) | — |
