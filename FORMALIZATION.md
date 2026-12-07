@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-8 proved, 13 stated, 32 stuck, 39 todo, 26 informal-not-formalizable.
+9 proved, 13 stated, 32 stuck, 38 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -36,7 +36,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C19 | 3.2 | The conscious system has tag one and every other system tag zero. | stated | `SolipsisticPhysics/Axioms.lean` · `TaggedObserver` |
 | C20 | 3.2 | Only the uniquely tagged system can have tag one. | proved | `SolipsisticPhysics/Results.lean` · `tag_one_unique` |
 | C21 | 3.2–3.4 | Collapse restricted to the tagged observer, unique sentience as initial data, cognitive exclusion and apparent minds. | informal-not-formalizable | — |
-| C22 | 3.3 | A positive coupling between neural and environmental entropy rates aligns their signs. | todo | — |
+| C22 | 3.3 | A positive coupling between neural and environmental entropy rates aligns their signs. | proved | `SolipsisticPhysics/Results.lean` · `entropy_rate_pos` |
 | C23 | 4.1–4.2 | Scalar awareness field peaks near the observer, with a proposed curvature source and weak effects. | stuck (Published chapter supplies no evolution equation, source conservation law or detection scale.) | — |
 | C24 | 4.2–4.4 | Soliton localization, collapse enhancement, exclusion of multiple peaks and identification with integrated information. | informal-not-formalizable | — |
 | C25 | 5.1 | A black-hole horizon bounds causal escape and the exterior time delay diverges while infall takes finite proper time. | stuck (Needs global causal structure and a radial geodesic derivation.) | — |

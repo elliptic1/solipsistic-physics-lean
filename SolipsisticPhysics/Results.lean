@@ -132,4 +132,9 @@ theorem tag_one_unique {System : Type} (model : TaggedObserver System) :
   obtain ⟨s, hs, hu⟩ := model.uniqueObserver
   exact ⟨s, (model.tag_one_iff s).2 hs, fun t ht => hu t ((model.tag_one_iff t).1 ht)⟩
 
+-- C22 entropy_rate_pos
+theorem entropy_rate_pos {brain other : ℝ} (model : EntropyCoupling brain other) :
+    0 < other ↔ 0 < brain := by
+  rw [model.rate_eq, mul_pos_iff_of_pos_left model.factor_pos]
+
 end SolipsisticPhysics
