@@ -59,7 +59,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A01 | Appendix notation and 1.1 | Coordinate line element contracts the metric with the displacement twice. Sphere coefficients use sine squared. | stated | `SolipsisticPhysics/Results.lean` · `coordinateLineElement` |
 | A02 | Appendix 1.1 | Quoted solar-mass inputs give a radius between 2.9 and 3 km. | proved | `SolipsisticPhysics/Results.lean` · `solar_radius_bounds` |
 | A03 | Appendix 1.2 | Reciprocal Schwarzschild radial factor can be written as radius divided by radius minus Schwarzschild radius. | proved | `SolipsisticPhysics/Results.lean` · `schwarzschild_radial_reciprocal` |
-| A04 | Appendix 1.2 | Redshift and Schwarzschild coordinate-time divergence at the horizon. | stuck (Needs emitter/receiver assumptions and a trajectory. A reciprocal pole alone does not prove a time integral diverges.) | — |
+| A04 | Appendix 1.2 | Redshift and the infalling observer's Schwarzschild coordinate-time divergence at the horizon. | stuck (Needs emitter and receiver assumptions and the timelike trajectory. A04a checks the radial null propagation contribution.) | — |
 | A04a | Appendix 1.2 | The exterior radial null time contains a divergent logarithmic term at the Schwarzschild radius. | proved | `SolipsisticPhysics/Results.lean` · `schwarzschild_null_time_primitive`, `schwarzschild_delay_diverges` |
 | A05 | Appendix 1.2 | The angle integral obtained from the radial fall first integral gives the stated proper-time expression, in the equivalent form π r₀ √(r₀/rₛ)/(2c). | proved | `SolipsisticPhysics/Results.lean` · `radial_fall_angle_integral`, `radial_fall_book_form` |
 | A05a | Appendix 1.2 | Derive the radial fall first integral and justify the endpoint substitution from rest at r₀ to zero. | stuck (The transformed integral and its estimate are checked. Derivation from the Schwarzschild metric and the original improper endpoints remains open.) | — |
@@ -78,7 +78,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A17 | Appendix 3.1 | At rounded radius 3000 m, area is about 1.13×10⁸ m² and entropy about 1.5×10⁵⁴ J/K. | proved | `SolipsisticPhysics/Results.lean` · `solar_area_entropy_bounds` |
 | A18 | Appendix 3.1 | Rounded solar black-hole entropy is between 10⁷⁷ and 2×10⁷⁷ nats, or between 10⁷⁷ and 3×10⁷⁷ bits. | proved | `SolipsisticPhysics/Results.lean` · `solar_entropy_nats`, `solar_entropy_bits` |
 | A19 | Appendix 3.2 | Bekenstein entropy inequality in terms of energy and enclosing radius. | stated | `SolipsisticPhysics/Axioms.lean` · `BekensteinBound` |
-| A20 | Appendix 3.2 | Area inequality follows from energy-radius bound only under an extra compactness hypothesis. | proved | `SolipsisticPhysics/Results.lean` · `area_bound_of_compactness`, `energy_bound_does_not_imply_area_bound` |
+| A20 | Appendix 3.2 | Compactness suffices to derive the area inequality from the energy-radius bound. Without it the implication can fail. | proved | `SolipsisticPhysics/Results.lean` · `area_bound_of_compactness`, `energy_bound_does_not_imply_area_bound` |
 | A21 | Appendix 3.3 | Experiential capacity and consciousness are interpreted as horizon information. | informal-not-formalizable | — |
 | A22 | Appendix 4.1 | General diagonal areal-radius ansatz in a suitable chart. | stuck (Spherical symmetry alone allows a time-radius cross term. Diagonal areal coordinates require a coordinate choice and can fail on null-radius loci.) | — |
 | A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | proved | `SolipsisticPhysics/Results.lean` · `origin_limits_do_not_imply_smoothness` |
@@ -97,7 +97,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A33 | Appendix 6.3 | Positive brain-to-universe entropy-rate proportionality, with factor of order 10¹⁰⁰. | stated | `SolipsisticPhysics/Axioms.lean` · `EntropyCoupling` |
 | A34 | Appendix 7.1 | Born weights of a normalized finite state are nonnegative and sum to one. | proved | `SolipsisticPhysics/Results.lean` · `born_weights` |
 | A34a | Appendix 7.1 | An ideal basis measurement outcome returns the corresponding basis vector, with real amplitudes zero and one. | stated | `SolipsisticPhysics/Axioms.lean` · `BasisOutcome` |
-| A35 | Appendix 7.2 | Observer operator is multiplication by Ψ in the position representation and is claimed to be a projection. | proved | `SolipsisticPhysics/Results.lean` · `multiplier_projection_iff` |
+| A35 | Appendix 7.2 | For a real diagonal awareness multiplier, idempotence holds exactly at weights zero or one. A generic smooth profile fails that test. | proved | `SolipsisticPhysics/Results.lean` · `multiplier_projection_iff` |
 | A36 | Appendix 7.2 | The denominator normalizes nonzero finite projection branches. A weight of one half gives a counterexample to general normalization. | proved | `SolipsisticPhysics/Results.lean` · `collapse_normalization_counterexample`, `normalized_projection_weight` |
 | A37 | Appendix 7.2 | Unobserved superpositions persist indefinitely. | stuck (Needs a dynamical law and an environment model.) | — |
 | A38 | Appendix 7.3 | An unknown quantum state cannot be universally cloned. | proved | `SolipsisticPhysics/Results.lean` · `no_linear_cloning` |
@@ -109,7 +109,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A43 | Appendix 8.2–8.3 | Observed density close to critical within 1%, Λ of order 10⁻⁵² m⁻² and anthropic necessity. | informal-not-formalizable | — |
 | A44 | Appendix 9 | The first Friedmann equation reduces to the displayed flat form at k=0. | proved | `SolipsisticPhysics/Results.lean` · `flat_friedmann` |
 | A44a | Appendix 9 | The unnormalized collapse formula is repeated along with A01, A09, A16, A20 and A28. | stuck (For a normalized state the undivided projection is generally subnormalized. See A35–A36 for the normalization issue.) | — |
-| D01 | Physics draft, metric proposals | Linear lapse choice from review, radial information profile and observer potential. Information function unspecified. | proved | `SolipsisticPhysics/Results.lean` · `linear_lapse_zero` |
+| D01 | Physics draft, metric proposals | With the review's linear potential Φ=αr and lapse 1+2Φ, the lapse vanishes at −1/(2α) for nonzero α. | proved | `SolipsisticPhysics/Results.lean` · `linear_lapse_zero` |
 | D02 | Physics draft, field coupling | Rank-one source with four-velocity and f(Ψ), taking f(Ψ)=λΨ² as suggested by the review. | stated | `SolipsisticPhysics/Axioms.lean` · `RankOneSourceEquation` |
 | D03 | Physics draft, internal experience | Sleep weakens coupling and memories constrain current reconstructions of past states. | informal-not-formalizable | — |
 | D04 | Cosmology draft, inflation and initial conditions | Inflation, 10⁻⁶² flatness and 10¹²⁰ vacuum mismatch, near-zero primordial entropy, vanishing scale factor and divergent density. | stuck (Reported estimates need reference epochs and conventions. Limits need a specific cosmology.) | — |
@@ -134,7 +134,29 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 - The metric results use coordinate expressions. A zero of a static lapse identifies a candidate horizon. A global event horizon requires a causal extension and a specified observer or asymptotic region. Lean's real inverse is total at zero, so coordinate divergences are expressed as one-sided limits.
 - The Friedmann equations and proposed observer sources are conditional structures. The draft's velocity-product source and the appendix's metric-proportional source are distinct. The second law, the entropy formulas and Born's rule are physical inputs to their respective calculations.
 - Numerical results use the book's rounded inputs and explicit intervals. The Hubble distance conversion uses 1 Mpc = 3.086 × 10²² m and 1 light-year = 9.461 × 10¹⁵ m as rounded inputs. Observational confidence levels and historical estimates are outside those arithmetic checks.
-- The draft's linear solipsism potential uses the explicit weak-field lapse convention 1 + 2Φ with light speed one. Its zero is an algebraic result. The weak-field approximation cannot establish a horizon there.
+- The review's linear solipsism potential uses the explicit weak-field lapse convention 1 + 2Φ with light speed one. Its zero is an algebraic result. The weak-field approximation cannot establish a horizon there.
 - Entropy expressed in units of kB is in nats. Divide by ln 2 to convert to bits. The Gaussian is interpreted as exp(−r²/(2σ²)). The collapse tests use diagonal multiplication on finite position coordinates, which already exposes the normalization error for any weight strictly between zero and one.
 
+## Summary
 
+Of 118 entries, 44 are proved, 16 stated, 32 stuck and 26 informal-not-formalizable. All 56 theorems are included in the axiom audit.
+
+The first open mathematical item is **C04**, the claim that no single observer can acquire both black-hole records. Its statement needs a spacetime covering the relevant trajectories, a radiation or record model, and a definition of what one observer can compare. The earliest geometry gaps are a smooth Lorentzian model at the designated worldline and a global causal proof of the Schwarzschild and de Sitter event horizons. Coordinate coefficient, curvature-profile and radial integral results are recorded separately from these gaps.
+
+- **Horizons.** The modified de Sitter lapse tends to `1 − H²r₀²`. It has no positive zero for `Hr₀ ≤ 1` with positive parameters. When `Hr₀ > 1`, its positive zero is `1/√(H² − r₀⁻²)`. The power-law FLRW example also separates the Hubble radius from the particle horizon.
+- **Entropy.** The energy-radius inequality implies the area bound with `2GE ≤ c⁴R`. Lean checks a counterexample to the unqualified implication. The two quoted universe entropy orders cannot describe an inclusive total and one of its positive components.
+- **Quantum mechanics.** The multiplier is idempotent exactly at weights zero and one. The printed normalization works for nonzero projection branches and fails for a soft weight of one half. The finite two-level no-cloning obstruction uses the off-diagonal output amplitude.
+- **Source equations.** The appendix and draft couplings are separate assumptions. In mostly-plus signature the appendix source contributes `−αΨ²` to a unit timelike contraction. The coupling estimate evaluates near `1.67 × 10⁻⁴`. A flat `a(t) = t²` example satisfies both assumed Friedmann equations and has a finite future light horizon.
+
+### Build and audit
+
+The manifest pins Lean and Mathlib to v4.33.1. This checkout uses a private copy of the prebuilt dependency cache. In a fresh checkout, run the cache command before building.
+
+```sh
+~/.elan/bin/lake exe cache get
+~/.elan/bin/lake build
+~/.elan/bin/lake env lean SolipsisticPhysics/Audit.lean
+rg -n '\b(sorry|admit|sorryAx)\b' --glob '*.lean' SolipsisticPhysics.lean SolipsisticPhysics
+```
+
+The source scan should produce no matches. The audit of all 56 theorems reports only `propext`, `Classical.choice` and `Quot.sound`.
