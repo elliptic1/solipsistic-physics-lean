@@ -244,4 +244,9 @@ theorem radial_fall_three_radii_estimate :
   dsimp
   refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith only [h₁, h₂]
 
+-- A08 deSitter_hubble_sq
+theorem deSitter_hubble_sq (Λ : ℝ) (hΛ : 0 ≤ Λ) :
+    (Real.sqrt (Λ / 3)) ^ 2 = Λ / 3 :=
+  Real.sq_sqrt (by positivity)
+
 end SolipsisticPhysics
