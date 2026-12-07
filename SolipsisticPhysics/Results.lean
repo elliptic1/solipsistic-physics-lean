@@ -137,4 +137,12 @@ theorem entropy_rate_pos {brain other : ℝ} (model : EntropyCoupling brain othe
     0 < other ↔ 0 < brain := by
   rw [model.rate_eq, mul_pos_iff_of_pos_left model.factor_pos]
 
+-- C33a power_law_future_horizon
+/-- For a(t) = t² and observation time one, the remaining comoving
+distance traversable by light is one in units with light speed one. -/
+theorem power_law_future_horizon :
+    (∫ t in Set.Ioi (1 : ℝ), t ^ (-2 : ℝ)) = 1 := by
+  rw [integral_Ioi_rpow_of_lt (by norm_num) (by norm_num)]
+  norm_num
+
 end SolipsisticPhysics

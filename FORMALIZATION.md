@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-9 proved, 13 stated, 32 stuck, 38 todo, 26 informal-not-formalizable.
+10 proved, 13 stated, 32 stuck, 37 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -48,7 +48,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C31 | 6.3–6.6 | Present records constrain history, false memories and personal continuity. Dinosaur and universe ages are illustrative inputs. | informal-not-formalizable | — |
 | C32 | 7.1 | Inflation addresses flatness and horizon puzzles. Fine-tuned constants permit structure and observers. | stuck (No inflationary potential, perturbation model or quantitative error criterion in the published section.) | — |
 | C33 | 7.2–7.3 | Particle horizon limits past visibility. Accelerated expansion can produce a distinct future event horizon. | stuck (Needs a scale factor over the relevant history and convergence of the conformal-time integrals.) | — |
-| C33a | 7.3 | For the concrete accelerated model a(t)=t² and light speed one, the future comoving horizon at time one is one. | todo | — |
+| C33a | 7.3 | For the concrete accelerated model a(t)=t² and light speed one, the future comoving horizon at time one is one. | proved | `SolipsisticPhysics/Results.lean` · `power_law_future_horizon` |
 | C34 | 7.4 | Low initial entropy and memory accumulation align thermodynamic and experiential time. | informal-not-formalizable | — |
 | C35 | 7, §8.5 in print | Closed-universe quantum description is claimed to be trivial without an observer subsystem. | stuck (The published section does not specify the Hilbert space, observer algebra or gravitational model in which the cited result holds.) | — |
 | C36 | 7.6 | Andromeda light travel about 2.5 million years, and cosmos interpreted as arranged for one person. | informal-not-formalizable | — |
