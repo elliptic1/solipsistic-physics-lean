@@ -203,4 +203,28 @@ theorem radial_fall_book_form (r0 rs c : ℝ) (hr0 : 0 < r0) (hrs : 0 < rs) :
   · simp [hc]
   · field_simp
 
+-- A05b radial_fall_parameter_equation
+/-- The cosine-squared parametrization satisfies the radial speed equation
+in its open integration interval. -/
+theorem radial_fall_parameter_equation (r0 rs c θ : ℝ)
+    (hr0 : 0 < r0) (hrs : 0 < rs) (hc : 0 < c) (hcos : Real.cos θ ≠ 0) :
+    let radius := r0 * Real.cos θ ^ 2
+    let radiusRate := -2 * r0 * Real.cos θ * Real.sin θ
+    let timeRate := (2 * r0 * Real.sqrt (r0 / rs) / c) * Real.cos θ ^ 2
+    radiusRate ^ 2 = c ^ 2 * rs * (1 / radius - 1 / r0) * timeRate ^ 2 := by
+  have htrig := Real.sin_sq_add_cos_sq θ
+  have hsqrt : Real.sqrt (r0 / rs) ^ 2 = r0 / rs := Real.sq_sqrt (by positivity)
+  have hnon : r0 * Real.cos θ ^ 2 ≠ 0 := mul_ne_zero hr0.ne' (pow_ne_zero _ hcos)
+  have hgap : 1 / (r0 * Real.cos θ ^ 2) - 1 / r0 =
+      Real.sin θ ^ 2 / (r0 * Real.cos θ ^ 2) := by
+    calc
+      1 / (r0 * Real.cos θ ^ 2) - 1 / r0 =
+          (1 - Real.cos θ ^ 2) / (r0 * Real.cos θ ^ 2) := by
+        field_simp
+      _ = _ := by rw [show 1 - Real.cos θ ^ 2 = Real.sin θ ^ 2 by linarith]
+  dsimp
+  rw [hgap, mul_pow (2 * r0 * Real.sqrt (r0 / rs) / c), div_pow,
+    mul_pow (2 * r0), hsqrt]
+  field_simp
+
 end SolipsisticPhysics
