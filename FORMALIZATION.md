@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-26 proved, 14 stated, 32 stuck, 20 todo, 26 informal-not-formalizable.
+27 proved, 14 stated, 32 stuck, 19 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -78,7 +78,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A17 | Appendix 3.1 | At rounded radius 3000 m, area is about 1.13×10⁸ m² and entropy about 1.5×10⁵⁴ J/K. | proved | `SolipsisticPhysics/Results.lean` · `solar_area_entropy_bounds` |
 | A18 | Appendix 3.1 | Rounded solar black-hole entropy is between 10⁷⁷ and 2×10⁷⁷ nats, or between 10⁷⁷ and 3×10⁷⁷ bits. | proved | `SolipsisticPhysics/Results.lean` · `solar_entropy_nats`, `solar_entropy_bits` |
 | A19 | Appendix 3.2 | Bekenstein entropy inequality in terms of energy and enclosing radius. | stated | `SolipsisticPhysics/Axioms.lean` · `BekensteinBound` |
-| A20 | Appendix 3.2 | Area inequality follows from energy-radius bound only under an extra compactness hypothesis. | todo | — |
+| A20 | Appendix 3.2 | Area inequality follows from energy-radius bound only under an extra compactness hypothesis. | proved | `SolipsisticPhysics/Results.lean` · `area_bound_of_compactness`, `energy_bound_does_not_imply_area_bound` |
 | A21 | Appendix 3.3 | Experiential capacity and consciousness are interpreted as horizon information. | informal-not-formalizable | — |
 | A22 | Appendix 4.1 | General diagonal areal-radius ansatz in a suitable chart. | stuck (Spherical symmetry alone allows a time-radius cross term. Diagonal areal coordinates require a coordinate choice and can fail on null-radius loci.) | — |
 | A23 | Appendix 4.2 | Coefficient limits alone do not guarantee smoothness: the lapse 1+abs(r) has limit one but its restriction along a Cartesian axis is not differentiable at zero. | todo | — |

@@ -373,4 +373,27 @@ theorem solar_entropy_bits :
   · apply (div_lt_iff₀ hlog).2
     linarith [solar_entropy_nats.2]
 
+-- A20 area_bound_of_compactness,energy_bound_does_not_imply_area_bound
+theorem area_bound_of_compactness (S kB E R hbar c G : ℝ)
+    (bound : BekensteinBound S kB E R hbar c)
+    (hk : 0 < kB) (hR : 0 < R) (hh : 0 < hbar) (hc : 0 < c) (hG : 0 < G)
+    (compactness : 2 * G * E ≤ c ^ 4 * R) :
+    S ≤ horizonEntropy kB (sphereArea R) (planckLength G hbar c) := by
+  rw [entropy_planck_eq _ _ _ _ _ hG hh hc]
+  refine bound.bound.trans ?_
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+  unfold sphereArea
+  have h := mul_le_mul_of_nonneg_left compactness
+    (show 4 * Real.pi * kB * R * hbar ≥ 0 by positivity)
+  nlinarith only [h]
+
+theorem energy_bound_does_not_imply_area_bound :
+    BekensteinBound (2 * Real.pi) 1 1 1 1 1 ∧
+      horizonEntropy 1 (sphereArea 1) (planckLength 1 1 1) < 2 * Real.pi := by
+  constructor
+  · constructor
+    norm_num
+  · simp [horizonEntropy, sphereArea, planckLength]
+    linarith [Real.pi_pos]
+
 end SolipsisticPhysics
