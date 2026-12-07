@@ -48,4 +48,15 @@ theorem schwarzschildFactor_zero (rs r : ℝ) (hr : r ≠ 0) :
   rw [sub_eq_zero, eq_comm, div_eq_iff hr, one_mul]
   exact eq_comm
 
+-- C11a ingoing_radial_change,ingoing_radial_determinant
+/-- Substitution dt = dv − dr/F in the radial part of the line element,
+in units with light speed one. -/
+theorem ingoing_radial_change (F dv dr : ℝ) (hF : F ≠ 0) :
+    -F * (dv - dr / F) ^ 2 + F⁻¹ * dr ^ 2 = -F * dv ^ 2 + 2 * dv * dr := by
+  field_simp
+  ring
+
+theorem ingoing_radial_determinant (F : ℝ) :
+    (-F) * 0 - (1 : ℝ) * 1 = -1 := by ring
+
 end SolipsisticPhysics
