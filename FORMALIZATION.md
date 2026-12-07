@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-6 proved, 13 stated, 32 stuck, 41 todo, 26 informal-not-formalizable.
+7 proved, 13 stated, 32 stuck, 40 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -28,7 +28,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C13 | 2.2 | Static de Sitter radial coefficient diverges from inside at the lapse zero. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_radial_reciprocal`, `deSitter_radial_diverges` |
 | C13a | 2.2 | Causal access for the central observer ends at the de Sitter event horizon. | stuck (Requires specifying the observer trajectory and verifying the causal past in an extension.) | — |
 | C14 | 2.2 | One de Sitter patch is designated actual, although the geometry permits equivalent centers. | informal-not-formalizable | — |
-| C15 | 2.3 | An offset straight line can miss the observer forever, so a marked center alone does not force geodesic interception. | todo | — |
+| C15 | 2.3 | An offset straight line can miss the observer forever, so a marked center alone does not force geodesic interception. | proved | `SolipsisticPhysics/Results.lean` · `offset_inertial_path` |
 | C15a | 2.3 | An inward-pulling metric might force every geodesic to meet the observer. | stuck (No specific metric, domain or class of geodesics is supplied.) | — |
 | C16 | 2.3 | A proposed causal relation factors every influence through some event on the observer worldline. | stated | `SolipsisticPhysics/Axioms.lean` · `ObserverMediation` |
 | C17 | 2.4 | Moving observer defines a rest frame along the worldline and a personal horizon. | stuck (Needs a worldline, boundary conditions and the causal past of the entire trajectory.) | — |

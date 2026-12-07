@@ -117,4 +117,13 @@ theorem deSitter_radial_diverges (H : ℝ) (hH : 0 < H) :
     with r hlt hpos
   exact deSitterFactor_pos H r hH hpos.le hlt
 
+-- C15 offset_inertial_path
+/-- A spatial straight line with transverse offset one misses the
+observer at the origin at every coordinate time. -/
+theorem offset_inertial_path (t v : ℝ) :
+    (![v * t, 1, 0] : Fin 3 → ℝ) ≠ 0 := by
+  intro h
+  have hcoord := congrFun h (1 : Fin 3)
+  norm_num at hcoord
+
 end SolipsisticPhysics
