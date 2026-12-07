@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-19 proved, 14 stated, 32 stuck, 27 todo, 26 informal-not-formalizable.
+20 proved, 14 stated, 32 stuck, 26 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -69,7 +69,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A08 | Appendix 2.1 | Static de Sitter uses H equal to square root of Λ/3 and the same sphere coefficients. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_hubble_sq` |
 | A09 | Appendix 2.2 | Positive static de Sitter horizon radius is 1/H in natural units. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_lambda_horizon` |
 | A10 | Appendix 2.2 | 70 km/s/Mpc is about 2.3×10⁻¹⁸ per second and c/H about 1.3×10²⁶ meters or 14 billion light-years. | proved | `SolipsisticPhysics/Results.lean` · `hubble_distance_bounds` |
-| A11 | Appendix 2.2 | The Hubble radius need not equal the particle horizon. For a(t)=t^(2/3) at time one, the particle radius is three and H is two thirds. | todo | — |
+| A11 | Appendix 2.2 | The Hubble radius need not equal the particle horizon. For a(t)=t^(2/3) at time one, the particle radius is three and H is two thirds. | proved | `SolipsisticPhysics/Results.lean` · `power_law_particle_horizon` |
 | A12 | Appendix 2.3 | De Sitter temperature equals ℏH/(2πkB), with stated value about 2.8×10⁻³⁰ K and below 2.7 K. | todo | — |
 | A13 | Appendix 2.3 | Planck length equals square root of Gℏ/c³ and is approximately 1.6×10⁻³⁵ m. | todo | — |
 | A14 | Appendix 2.3 | De Sitter entropy uses horizon area and is of order 10¹²² kB. | todo | — |

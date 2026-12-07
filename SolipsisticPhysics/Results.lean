@@ -265,4 +265,18 @@ theorem hubble_distance_bounds :
       distance / (9.461 * 10^15) < 15 * 10^9 := by
   norm_num
 
+-- A11 power_law_particle_horizon
+/-- At unit observation time for a(t) = t^(2/3), the proper particle
+radius is 3 in units with light speed one, while 1/H is 3/2. -/
+theorem power_law_particle_horizon :
+    (∫ t in (0 : ℝ)..1, t ^ (-(2 / 3 : ℝ))) = 3 ∧
+      deriv (fun t : ℝ => t ^ (2 / 3 : ℝ)) 1 = 2 / 3 := by
+  constructor
+  · rw [integral_rpow (Or.inl (by norm_num))]
+    have h : -(2 / 3 : ℝ) + 1 = 1 / 3 := by norm_num
+    rw [h, Real.one_rpow, Real.zero_rpow (by norm_num)]
+    norm_num
+  · rw [Real.deriv_rpow_const]
+    simp
+
 end SolipsisticPhysics
