@@ -5,7 +5,7 @@
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Physics/tree/bcfc7e55b6dea5b69d9a139a5f1fcdba0791d06b). Changes since the local source used for the initial pass affect the opening prose, illustrations, and typesetting.
 
-44 proved, 16 stated, 32 stuck, 0 todo, 26 informal-not-formalizable.
+56 proved, 16 stated, 30 stuck, 0 todo, 26 informal-not-formalizable. The proved total includes results with explicitly named hypotheses.
 
 ## Inventory
 
@@ -16,8 +16,10 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | C02 | 1, QBism | Quantum states describe agents' expectations and measurement updates beliefs. | informal-not-formalizable | — |
 | C03 | 1, participatory universe | Observer participation fixes reality, including delayed-choice histories. | informal-not-formalizable | — |
 | C04 | 1, complementarity | Exterior and infalling accounts cannot be jointly witnessed by one observer. | stuck (Needs a global spacetime, communication protocol and specification of the records.) | — |
+| C04a | 1, complementarity | The one-observer postulate alone allows a model in which the observer can access both records. | proved assuming the bare awareness predicate and arbitrary record predicates | `SolipsisticPhysics/Continuation.lean` · `unique_observer_allows_two_records` |
 | C05 | 1, universe-of-one | Exactly one system satisfies the distinguished awareness predicate. | stated | `SolipsisticPhysics/Axioms.lean` · `OneObserver` |
 | C06 | 2.1 | A distinguished timelike worldline is assigned radial coordinate zero, with regular geometry there. | stuck (Needs a smooth Lorentzian manifold and a Cartesian chart at the center.) | — |
+| C06a | 2.1 | The coordinate time axis in the Cartesian Minkowski model has strictly timelike tangent. | proved | `SolipsisticPhysics/Continuation.lean` · `minkowski_center_timelike` |
 | C07 | 2.1 | Spherical line element has time coefficient minus A times c squared, radial coefficient B and the usual sphere factor. | stated | `SolipsisticPhysics/Results.lean` · `sphericalLineElement` |
 | C08 | 2.1 | Counterexample to required metric inhomogeneity: translations preserve constant spatial metric coefficients but move a marked origin. | proved | `SolipsisticPhysics/Results.lean` · `flat_metric_translation`, `translation_moves_marked_origin` |
 | C09 | 2.2 | Schwarzschild radius is twice G times mass divided by light speed squared. | stated | `SolipsisticPhysics/Results.lean` · `schwarzschildRadius` |
@@ -25,20 +27,24 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | C11 | 2.2 | Positive-mass Schwarzschild has a central curvature singularity and a global event horizon. | stuck (Requires verified curvature and extension across the coordinate horizon. The origin itself is excluded from the vacuum chart.) | — |
 | C11a | 2.2 | Ingoing radial coordinate expression extends the radial block across the coordinate horizon. | proved | `SolipsisticPhysics/Results.lean` · `ingoing_radial_change`, `ingoing_radial_determinant` |
 | C11b | 2.2 | Given the Schwarzschild curvature scalar profile 12rₛ²/r⁶, it diverges at zero for positive rₛ. | proved | `SolipsisticPhysics/Results.lean` · `kretschmann_profile_diverges` |
+| C11c | 2.2 | An interior radial causal tangent with positive advanced-time velocity points inward. | proved assuming the ingoing radial metric and negative lapse | `SolipsisticPhysics/Continuation.lean` · `ingoing_interior_radial_velocity` |
 | C12 | 2.2 | Static de Sitter factor vanishes at the inverse of positive H and is positive inside. | proved | `SolipsisticPhysics/Results.lean` · `deSitterFactor_zero`, `deSitterFactor_pos` |
 | C13 | 2.2 | Static de Sitter radial coefficient diverges from inside at the lapse zero. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_radial_reciprocal`, `deSitter_radial_diverges` |
 | C13a | 2.2 | Causal access for the central observer ends at the de Sitter event horizon. | stuck (Requires specifying the observer trajectory and verifying the causal past in an extension.) | — |
+| C13b | 2.2 | In the flat exponential chart, the central observer can be reached in finite future time from comoving separations strictly within the remaining light-travel distance. Its proper radius is 1/H. | proved assuming the radial null propagation law in the flat exponential chart | `SolipsisticPhysics/Continuation.lean` · `deSitter_future_comoving_distance`, `deSitter_finite_radial_reach`, `deSitter_future_proper_distance` |
 | C14 | 2.2 | One de Sitter patch is designated actual, although the geometry permits equivalent centers. | informal-not-formalizable | — |
 | C15 | 2.3 | An offset straight line can miss the observer forever, so a marked center alone does not force geodesic interception. | proved | `SolipsisticPhysics/Results.lean` · `offset_inertial_path` |
 | C15a | 2.3 | An inward-pulling metric might force every geodesic to meet the observer. | stuck (No specific metric, domain or class of geodesics is supplied.) | — |
 | C16 | 2.3 | A proposed causal relation factors every influence through some event on the observer worldline. | stated | `SolipsisticPhysics/Axioms.lean` · `ObserverMediation` |
 | C17 | 2.4 | Moving observer defines a rest frame along the worldline and a personal horizon. | stuck (Needs a worldline, boundary conditions and the causal past of the entire trajectory.) | — |
+| C17a | 2.4 | A constant-velocity worldline in Minkowski spacetime has timelike tangent at subluminal speed. | proved | `SolipsisticPhysics/Continuation.lean` · `moving_inertial_worldline_timelike` |
 | C18 | 3.1 | Landscape estimate of about 10^500 vacua and the hypothesis that only one supports awareness. | informal-not-formalizable | — |
 | C19 | 3.2 | The conscious system has tag one and every other system tag zero. | stated | `SolipsisticPhysics/Axioms.lean` · `TaggedObserver` |
 | C20 | 3.2 | Only the uniquely tagged system can have tag one. | proved | `SolipsisticPhysics/Results.lean` · `tag_one_unique` |
 | C21 | 3.2–3.4 | Collapse restricted to the tagged observer, unique sentience as initial data, cognitive exclusion and apparent minds. | informal-not-formalizable | — |
 | C22 | 3.3 | A positive coupling between neural and environmental entropy rates aligns their signs. | proved | `SolipsisticPhysics/Results.lean` · `entropy_rate_pos` |
 | C23 | 4.1–4.2 | Scalar awareness field peaks near the observer, with a proposed curvature source and weak effects. | stuck (Published chapter supplies no evolution equation, source conservation law or detection scale.) | — |
+| C23a | 4.1–4.2 | A nonzero source coefficient and field value force zero field slope where the derivative of the metric-proportional scalar source vanishes. | proved assuming local separate conservation in a fixed Cartesian frame | `SolipsisticPhysics/Continuation.lean` · `metric_source_zero_slope` |
 | C24 | 4.2–4.4 | Soliton localization, collapse enhancement, exclusion of multiple peaks and identification with integrated information. | informal-not-formalizable | — |
 | C25 | 5.1 | A black-hole horizon bounds causal escape and the exterior time delay diverges while infall takes finite proper time. | stuck (Needs global causal structure and a radial geodesic derivation.) | — |
 | C26 | 5.2–5.4 | Hawking evaporation raises a conflict with quantum information preservation, and complementarity offers two accounts. | stuck (Needs an evaporation model and a specification of information preservation.) | — |
@@ -62,11 +68,14 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | A03 | Appendix 1.2 | Reciprocal Schwarzschild radial factor can be written as radius divided by radius minus Schwarzschild radius. | proved | `SolipsisticPhysics/Results.lean` · `schwarzschild_radial_reciprocal` |
 | A04 | Appendix 1.2 | Redshift and the infalling observer's Schwarzschild coordinate-time divergence at the horizon. | stuck (Needs emitter and receiver assumptions and the timelike trajectory. A04a checks the radial null propagation contribution.) | — |
 | A04a | Appendix 1.2 | The exterior radial null time contains a divergent logarithmic term at the Schwarzschild radius. | proved | `SolipsisticPhysics/Results.lean` · `schwarzschild_null_time_primitive`, `schwarzschild_delay_diverges` |
+| A04b | Appendix 1.2 | The static emitter-to-receiver frequency ratio tends to zero at the horizon for a fixed exterior receiver. | proved assuming the conserved-energy frequency law for static observers | `SolipsisticPhysics/Continuation.lean` · `static_redshift_ratio_at_horizon` |
 | A05 | Appendix 1.2 | The angle integral obtained from the radial fall first integral gives the stated proper-time expression, in the equivalent form π r₀ √(r₀/rₛ)/(2c). | proved | `SolipsisticPhysics/Results.lean` · `radial_fall_angle_integral`, `radial_fall_book_form` |
-| A05a | Appendix 1.2 | Derive the radial fall first integral and justify the endpoint substitution from rest at r₀ to zero. | stuck (The transformed integral and its estimate are checked. Derivation from the Schwarzschild metric and the original improper endpoints remains open.) | — |
+| A05a | Appendix 1.2 | Derive the radial fall first integral and justify the endpoint substitution from rest at r₀ to zero. | stuck (A05c derives the radial speed law from conserved energy and normalization. Proving those inputs for the curve and justifying the original improper endpoints remain open.) | — |
 | A05b | Appendix 1.2 | The cosine-squared radius parametrization satisfies the radial energy first integral for a positive starting radius, mass radius and light speed. | proved | `SolipsisticPhysics/Results.lean` · `radial_fall_parameter_equation` |
+| A05c | Appendix 1.2 | Radial Schwarzschild fall from rest obeys the radial speed first integral in natural units. | proved assuming conserved Killing energy, unit timelike normalization and release from rest | `SolipsisticPhysics/Continuation.lean` · `schwarzschild_radial_speed_from_energy` |
 | A06 | Appendix 1.2 | At three Schwarzschild radii the coefficient is about eight and elapsed time about 80 microseconds for the rounded solar inputs. | proved | `SolipsisticPhysics/Results.lean` · `radial_fall_three_radii_estimate` |
 | A07 | Appendix 1.3 | A mental mass is constrained by a radius much less than one meter. | stuck (No detectability threshold or matter model is specified.) | — |
+| A07a | Appendix 1.3 | Any positive radius cutoff gives the corresponding upper bound on mental mass through the Schwarzschild radius formula. | proved assuming a supplied radius cutoff | `SolipsisticPhysics/Continuation.lean` · `mass_under_radius_cutoff` |
 | A08 | Appendix 2.1 | Static de Sitter uses H equal to square root of Λ/3 and the same sphere coefficients. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_hubble_sq` |
 | A09 | Appendix 2.2 | Positive static de Sitter horizon radius is 1/H in natural units. | proved | `SolipsisticPhysics/Results.lean` · `deSitter_lambda_horizon` |
 | A10 | Appendix 2.2 | 70 km/s/Mpc is about 2.3×10⁻¹⁸ per second and c/H about 1.3×10²⁶ meters or 14 billion light-years. | proved | `SolipsisticPhysics/Results.lean` · `hubble_distance_bounds` |
@@ -109,12 +118,12 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | A42 | Appendix 8.2 | Critical density 3H²/(8πG) is about 9.5×10⁻²⁷ kg/m³. Flatness with Λ requires total effective density. | proved | `SolipsisticPhysics/Results.lean` · `criticalDensity`, `flat_total_density`, `quoted_critical_density_bounds` |
 | A43 | Appendix 8.2–8.3 | Observed density close to critical within 1%, Λ of order 10⁻⁵² m⁻² and anthropic necessity. | informal-not-formalizable | — |
 | A44 | Appendix 9 | The first Friedmann equation reduces to the displayed flat form at k=0. | proved | `SolipsisticPhysics/Results.lean` · `flat_friedmann` |
-| A44a | Appendix 9 | The unnormalized collapse formula is repeated along with A01, A09, A16, A20 and A28. | stuck (For a normalized state the undivided projection is generally subnormalized. See A35–A36 for the normalization issue.) | — |
+| A44a | Appendix 9 | The undivided projection in the summary can yield a subnormalized vector even for a genuine projection. | proved | `SolipsisticPhysics/Continuation.lean` · `unnormalized_projection_loses_norm` |
 | D01 | Physics draft, metric proposals | With the review's linear potential Φ=αr and lapse 1+2Φ, the lapse vanishes at −1/(2α) for nonzero α. | proved | `SolipsisticPhysics/Results.lean` · `linear_lapse_zero` |
 | D02 | Physics draft, field coupling | Rank-one source with four-velocity and f(Ψ), taking f(Ψ)=λΨ² as suggested by the review. | stated | `SolipsisticPhysics/Axioms.lean` · `RankOneSourceEquation` |
 | D03 | Physics draft, internal experience | Sleep weakens coupling and memories constrain current reconstructions of past states. | informal-not-formalizable | — |
 | D04 | Cosmology draft, inflation and initial conditions | Inflation, 10⁻⁶² flatness and 10¹²⁰ vacuum mismatch, near-zero primordial entropy, vanishing scale factor and divergent density. | stuck (Reported estimates need reference epochs and conventions. Limits need a specific cosmology.) | — |
-| D05 | Cosmology draft, horizons | Comoving light horizon from inverse scale factor integrated over time. | stuck (Requires a specified scale factor and endpoint convergence.) | — |
+| D05 | Cosmology draft, horizons | Radial comoving displacement is the integral of the inverse scale factor in units with light speed one. | proved assuming the radial null speed law and interval integrability | `SolipsisticPhysics/Continuation.lean` · `comoving_displacement_from_null_speed` |
 | D06 | Cosmology draft and cheat sheet, black holes | Schwarzschild geometry, entropy and bounds repeat C09–C11 and A16–A20. | informal-not-formalizable | — |
 | D07 | Review, proposed scalar model | Potential m²(Ψ−1)² is minimized at Ψ=1 for nonzero mass. | proved | `SolipsisticPhysics/Results.lean` · `scalar_potential_min` |
 | D08 | Review, action and localization | Proposed kinetic term, gravitational action and coupling to U squared are suggested to localize the field. | stuck (No boundary conditions or dynamics for U. A pointwise minimum at one does not produce spatial localization.) | — |
@@ -123,6 +132,7 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 | D11 | Cosmology draft, 10.1 | Penrose initial-state fraction estimated at one in 10^(10^123). | stuck (Needs phase-space measure and entropy normalization.) | — |
 | D12 | Physics draft, 4.2 | Four-dimensional spacetime embedded in a larger bulk, with candidate fifth coordinate or an eleven-dimensional model. | informal-not-formalizable | — |
 | D13 | Cosmology draft, 8.1 | Flat Friedmann equation uses H = ȧ/a and the physical plus observer-field densities. The vacuum term retains c² in ordinary units. | stuck (See A40 and A44 in natural units. No evolution law or homogeneous model for the added density is specified.) | — |
+| D13a | Cosmology draft, 8.1 | The flat Friedmann right side splits into physical density, awareness density and the vacuum term used in the draft. | proved assuming the draft’s additive density and vacuum convention | `SolipsisticPhysics/Continuation.lean` · `flat_friedmann_split_density` |
 | D14 | Cosmology draft, 8.2 | Observer-centered FLRW line element, with the flat case given by k=0 in the formula. | stated | `SolipsisticPhysics/Results.lean` · `flrwLineElement` |
 | D14a | Cosmology draft, 8.2 | Flat FLRW constant-time slices are described as three-spheres. | stuck (The printed k=0 spatial metric is locally Euclidean. Round three-spheres have positive spatial curvature. No global topology is specified.) | — |
 | D15 | Cosmology draft, 8.1 | Weight cosmic histories by observer presence and perturb the inflaton potential by αΨ times an interaction potential. | stuck (No history measure, interactions or slow-roll parameters are fixed.) | — |
@@ -140,7 +150,7 @@ Reviewed book revision [`bcfc7e5`](https://github.com/elliptic1/Solipsistic-Phys
 
 ## Summary
 
-Of 118 entries, 44 are proved, 16 stated, 32 stuck and 26 informal-not-formalizable. All 56 theorems are included in the axiom audit.
+Of 128 entries, 56 proved, 16 stated, 30 stuck, 0 todo, 26 informal-not-formalizable. The audit includes all 70 theorems.
 
 The first open mathematical item is **C04**, the claim that no single observer can acquire both black-hole records. Its statement needs a spacetime covering the relevant trajectories, a radiation or record model, and a definition of what one observer can compare. The earliest geometry gaps are a smooth Lorentzian model at the designated worldline and a global causal proof of the Schwarzschild and de Sitter event horizons. Coordinate coefficient, curvature-profile and radial integral results are recorded separately from these gaps.
 
@@ -148,6 +158,8 @@ The first open mathematical item is **C04**, the claim that no single observer c
 - **Entropy.** The energy-radius inequality implies the area bound with `2GE ≤ c⁴R`. Lean checks a counterexample to the unqualified implication. The two quoted universe entropy orders cannot describe an inclusive total and one of its positive components.
 - **Quantum mechanics.** The multiplier is idempotent exactly at weights zero and one. The printed normalization works for nonzero projection branches and fails for a soft weight of one half. The finite two-level no-cloning obstruction uses the off-diagonal output amplitude.
 - **Source equations.** The appendix and draft couplings are separate assumptions. In mostly-plus signature the appendix source contributes `−αΨ²` to a unit timelike contraction. The coupling estimate evaluates near `1.67 × 10⁻⁴`. A flat `a(t) = t²` example satisfies both assumed Friedmann equations and has a finite future light horizon.
+
+The continuation proves the finite radial reach criterion in the exponential de Sitter chart and gives a conditional Schwarzschild radial speed law. The one-observer postulate alone allows both records to be present in an abstract model. A physical complementarity theorem needs a causal restriction on acquiring them.
 
 ### Build and audit
 
@@ -160,4 +172,4 @@ The manifest pins Lean and Mathlib to v4.33.1. This checkout uses a private copy
 rg -n '\b(sorry|admit|sorryAx)\b' --glob '*.lean' SolipsisticPhysics.lean SolipsisticPhysics
 ```
 
-The source scan should produce no matches. The audit of all 56 theorems reports only `propext`, `Classical.choice` and `Quot.sound`.
+The source scan should produce no matches. The audit of all 70 theorems reports only `propext`, `Classical.choice` and `Quot.sound`.

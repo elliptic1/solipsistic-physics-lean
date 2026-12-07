@@ -58,3 +58,17 @@ import SolipsisticPhysics
 #print axioms SolipsisticPhysics.flat_friedmann
 #print axioms SolipsisticPhysics.linear_lapse_zero
 #print axioms SolipsisticPhysics.scalar_potential_min
+#print axioms SolipsisticPhysics.unique_observer_allows_two_records
+#print axioms SolipsisticPhysics.minkowski_center_timelike
+#print axioms SolipsisticPhysics.ingoing_interior_radial_velocity
+#print axioms SolipsisticPhysics.deSitter_future_comoving_distance
+#print axioms SolipsisticPhysics.deSitter_finite_radial_reach
+#print axioms SolipsisticPhysics.deSitter_future_proper_distance
+#print axioms SolipsisticPhysics.moving_inertial_worldline_timelike
+#print axioms SolipsisticPhysics.metric_source_zero_slope
+#print axioms SolipsisticPhysics.static_redshift_ratio_at_horizon
+#print axioms SolipsisticPhysics.schwarzschild_radial_speed_from_energy
+#print axioms SolipsisticPhysics.mass_under_radius_cutoff
+#print axioms SolipsisticPhysics.unnormalized_projection_loses_norm
+#print axioms SolipsisticPhysics.comoving_displacement_from_null_speed
+#print axioms SolipsisticPhysics.flat_friedmann_split_density
