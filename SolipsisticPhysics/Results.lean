@@ -279,4 +279,22 @@ theorem power_law_particle_horizon :
   · rw [Real.deriv_rpow_const]
     simp
 
+-- A12 deSitterTemperature,deSitter_temperature_bounds
+def deSitterTemperature (hbar H kB : ℝ) : ℝ := hbar * H / (2 * Real.pi * kB)
+
+theorem deSitter_temperature_bounds :
+    let T := deSitterTemperature (1.055 / 10^34) (2.3 / 10^18) (1.38 / 10^23)
+    2.7 / 10^30 < T ∧ T < 2.9 / 10^30 ∧ T < 2.7 := by
+  have hp := Real.pi_gt_d2
+  have hq := Real.pi_lt_d2
+  dsimp [deSitterTemperature]
+  constructor
+  · apply (lt_div_iff₀ (by positivity)).2
+    linarith
+  constructor
+  · apply (div_lt_iff₀ (by positivity)).2
+    linarith
+  · apply (div_lt_iff₀ (by positivity)).2
+    linarith
+
 end SolipsisticPhysics
