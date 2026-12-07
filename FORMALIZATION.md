@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-0 proved, 12 stated, 32 stuck, 48 todo, 26 informal-not-formalizable.
+1 proved, 12 stated, 32 stuck, 47 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -18,7 +18,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | C05 | 1, universe-of-one | Exactly one system satisfies the distinguished awareness predicate. | stated | `SolipsisticPhysics/Axioms.lean` · `OneObserver` |
 | C06 | 2.1 | A distinguished timelike worldline is assigned radial coordinate zero, with regular geometry there. | stuck (Needs a smooth Lorentzian manifold and a Cartesian chart at the center.) | — |
 | C07 | 2.1 | Spherical line element has time coefficient minus A times c squared, radial coefficient B and the usual sphere factor. | stated | `SolipsisticPhysics/Results.lean` · `sphericalLineElement` |
-| C08 | 2.1 | Counterexample to required metric inhomogeneity: translations preserve constant spatial metric coefficients but move a marked origin. | todo | — |
+| C08 | 2.1 | Counterexample to required metric inhomogeneity: translations preserve constant spatial metric coefficients but move a marked origin. | proved | `SolipsisticPhysics/Results.lean` · `flat_metric_translation`, `translation_moves_marked_origin` |
 | C09 | 2.2 | Schwarzschild radius is twice G times mass divided by light speed squared. | todo | — |
 | C10 | 2.2 | Schwarzschild time factor vanishes exactly at this radius away from the origin. | todo | — |
 | C11 | 2.2 | Positive-mass Schwarzschild has a central curvature singularity and a global event horizon. | stuck (Requires verified curvature and extension across the coordinate horizon. The origin itself is excluded from the vacuum chart.) | — |

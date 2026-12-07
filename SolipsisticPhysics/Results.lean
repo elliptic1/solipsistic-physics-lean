@@ -25,4 +25,15 @@ namespace SolipsisticPhysics
 def sphericalLineElement (A B c r θ dt dr dθ dφ : ℝ) : ℝ :=
   -A * c ^ 2 * dt ^ 2 + B * dr ^ 2 + r ^ 2 * (dθ ^ 2 + Real.sin θ ^ 2 * dφ ^ 2)
 
+-- C08 flat_metric_translation,translation_moves_marked_origin
+/-- Constant spatial metric coefficients are translation-invariant even
+when one spatial position is marked. -/
+theorem flat_metric_translation (metric : Fin 3 → Fin 3 → ℝ)
+    (x shift : Fin 3 → ℝ) :
+    (fun _ : Fin 3 → ℝ => metric) (x + shift) =
+      (fun _ : Fin 3 → ℝ => metric) x := rfl
+
+theorem translation_moves_marked_origin (shift : Fin 3 → ℝ) (h : shift ≠ 0) :
+    0 + shift ≠ (0 : Fin 3 → ℝ) := by simpa using h
+
 end SolipsisticPhysics
