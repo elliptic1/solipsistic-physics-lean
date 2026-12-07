@@ -503,4 +503,10 @@ theorem metric_source_energy_contraction (g : Fin 4 → Fin 4 → ℝ)
   rw [hu]
   ring
 
+-- A30 coupling_arithmetic
+theorem coupling_arithmetic :
+    1 / 10^4 < (10^3 : ℝ) / (3 * 10^8)^2 / (6.67 / 10^11) ∧
+      (10^3 : ℝ) / (3 * 10^8)^2 / (6.67 / 10^11) < 2 / 10^4 := by
+  norm_num
+
 end SolipsisticPhysics

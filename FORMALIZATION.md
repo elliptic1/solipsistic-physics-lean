@@ -4,7 +4,7 @@
 
 The published mathematical appendix has 39 display blocks. The ledger follows the published reading order, then records supplementary draft and review material. Repeated equations are cross-referenced, and related interpretive prose is grouped.
 
-33 proved, 15 stated, 32 stuck, 12 todo, 26 informal-not-formalizable.
+34 proved, 15 stated, 32 stuck, 11 todo, 26 informal-not-formalizable.
 
 ## Inventory
 
@@ -89,7 +89,7 @@ The published mathematical appendix has 39 display blocks. The ledger follows th
 | A27 | Appendix 5.2 | Gaussian profile attains one at zero and is strictly below one elsewhere at positive width. Suggested width 10 cm is a model input. | proved | `SolipsisticPhysics/Results.lean` · `gaussianProfile`, `gaussian_peak` |
 | A28 | Appendix 5.3 | Appendix couples αΨ² times the metric to the Einstein equation. | stated | `SolipsisticPhysics/Axioms.lean` · `MetricSourceEquation` |
 | A29 | Appendix 5.3 | For unit timelike velocity and mostly-plus signature, the effective energy density of the metric-proportional source is minus αΨ². | proved | `SolipsisticPhysics/Results.lean` · `metric_source_energy_contraction` |
-| A30 | Appendix 5.4 | The printed arithmetic yields a value between 10⁻⁴ and 2×10⁻⁴ rather than 10⁻¹³. | todo | — |
+| A30 | Appendix 5.4 | The printed arithmetic yields a value between 10⁻⁴ and 2×10⁻⁴ rather than 10⁻¹³. | proved | `SolipsisticPhysics/Results.lean` · `coupling_arithmetic` |
 | A30a | Appendix 5.4 | The coefficient is called dimensionless and small enough to evade observation. | stuck (Under the displayed source equation α has stress-energy units for dimensionless Ψ. No independent detection threshold or unit convention fixes the proposed bound.) | — |
 | A31 | Appendix 6.1 | The thermodynamic entropy rate of an isolated system is nonnegative. | stated | `SolipsisticPhysics/Axioms.lean` · `IsolatedEntropyRate` |
 | A31a | Appendix 6.1 | A total entropy near 10¹⁰³ kB cannot include a component of at least 10¹²² kB if the total is at least the component. | todo | — |
