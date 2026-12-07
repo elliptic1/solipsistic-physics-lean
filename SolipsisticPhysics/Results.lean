@@ -36,4 +36,7 @@ theorem flat_metric_translation (metric : Fin 3 → Fin 3 → ℝ)
 theorem translation_moves_marked_origin (shift : Fin 3 → ℝ) (h : shift ≠ 0) :
     0 + shift ≠ (0 : Fin 3 → ℝ) := by simpa using h
 
+-- C09 schwarzschildRadius
+def schwarzschildRadius (G M c : ℝ) : ℝ := 2 * G * M / c ^ 2
+
 end SolipsisticPhysics
